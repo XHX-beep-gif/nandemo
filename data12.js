@@ -43,6 +43,40 @@ xg_hoshi|星砕の福神タカラボシ|god|光|b|star|ffe06a,8a5ad0|16|2|45|98|
 xw_gen|創世の白金神ハジマリノヒカリ|god|光|b|halo|fbf9f2,ffd98a|17|4|900|150|いちばん最初の経験と、いちばん最初の一枚の金貨から生まれた神。すべての金と銀の、ふるさと|b
 `.trim().split('\n').forEach((l,i)=>{const[id,n,f,e,b,mo,co,r,z,X,G,d,kd]=l.split('|');SP[id]={id,n,f,e,z:+z,r:+r,t:'star',t2:'buff',d:d+'。',ro:'助',st:3,no:9118+i,w:[],xp:16,xX:+X*1e4,xG:+G*1e3,ph:1,b,mo,co:co.split(',').map(c=>'#'+c),k:3,kd};XPM.push(id)});
 `xs_tetsu:xs_kishi,xs_ryu xs_yami:xs_kitsu,xs_ran xs_arashi:xs_okami,xs_yami xs_mine:xs_tetsu,xs_arashi xs_hoshik:xs_mine,xs_ryu xg_kame:xg_tou,xg_ryu xg_ou:xg_koto,xg_tsuki xg_rai:xp_ou,xg_kame xg_ten:xg_fuku,xg_rai xg_hoshi:xg_ten,xg_ou xw_gen:xs_hoshik,xg_hoshi`.split(/\s+/).forEach(x=>{const[c,p]=x.split(':'),[a,b]=p.split(','),R={c,a,b};REC.push(R);(RECC[c]=RECC[c]||[]).push(R);for(const q of[a,b])(RECP[q]=RECP[q]||[]).push(R)});
+`
+xs_suzu|鈴のギンチリン|mono|鋼|b|bell|dfe6f0,8fa8c8|0|6|歩くたびにチリンと鳴る銀の鈴。鳴った数だけ、だれかが何かを思いだす|s
+xs_saji|銀のさじサジッチ|tool|鋼|b|spoon|e6ebf4,a8b8cc|0|6|まずいスープも、これですくうと少しだけ勉強になる味がする|s
+xs_ari|白銀アリンコの働き組長|bug|土|q|gear|d8e0ea,7c8aa0|2|7|列のいちばん前を歩く銀のアリ。後ろの仲間に、ずっと豆ちしきを話している|s
+xs_kasa|銀雨の傘オバケギン|ghost|水|b|umbrella|dbe6f2,6f9cc8|2|8|雨の日にだけ銀色に光る古い傘。いっしょに入ると、宿題が進む|s
+xs_pen|銀ペンのカキマル|mono|無|b|pencil|e2e8f2,5a6f9c|3|8|まちがえた所を、つぎの日にそっと直しておいてくれる、親切な銀のペン|s
+xs_haguru|はぐるま銀坊ガチャリコ|machine|雷|b|gear|d4dce8,c0a060|5|10|ひとつ回ると、まわりの歯車もみんな回りだす。やる気も、うつるらしい|s
+xs_tsubame|白銀ツバメのハヤギン|bird|風|b|feather|e4eaf4,4f78b8|6|11|北の国から、いちばん新しい勉強法をはこんでくる銀のツバメ|s
+xg_dango|きなこ黄金ダンゴロ|food|土|b|mochi|f4c84a,d89a3a|0|6|ころがるたびに、きな粉のかわりに金の粉がつく。食べると歯がきらきらする|g
+xg_hiyoko|小銭ひよこのチャリピヨ|bird|光|b|coin|ffd84a,fff0b0|0|6|鳴き声が、小銭の音にそっくり。レジのそばで、よくまちがわれる|g
+xg_saifu|がまぐちガマグッチ|mono|水|q|briefcase|eab83a,5f9a4a|1|7|口をあけると金貨がのぞく、がまぐちの妖怪。しめる時、すこし指をはさむ|g
+xg_hana|黄金ひまわりヒマリン|nature|光|b|flower|ffce3a,8a5a2a|2|8|種のかわりに金の粒がぎっしり。太陽ではなく、お金のある方を向く|g
+xg_neji|金ねじのキンネジロウ|machine|鋼|b|wrench|f2c040,8a94a8|3|8|どんな機械にもぴったりはまる金のねじ。でも、すぐ自分でぬけて逃げる|g
+xg_hachi2|はちみつ金蜂ミツコバン|bug|風|q|drop|ffc62a,7a4a1a|5|10|はちみつを売ってためたお金で、巣を三回建てかえた、商売上手な蜂|g
+xg_koi|金箔ゴイのノボリュウ|aqua|水|b|fishy|ffcc40,fff4d0|6|11|うろこが一枚はがれるたびに、池の底に金貨がたまっていく|g
+`.trim().split('\n').forEach((l,i)=>{const[id,n,f,e,b,mo,co,r,m,d,kd]=l.split('|');SP[id]={id,n,f,e,z:1,r:+r,t:'star',t2:'buff',d:d+'。',ro:'助',st:3,no:9129+i,w:[],xp:+m,ph:1,b,mo,co:co.split(',').map(c=>'#'+c),k:1,kd};XPM.push(id)});
+`xs_suzu:xs_saji,xg_hiyoko xs_ari:xs_suzu,xs_neji xs_kasa:xs_saji,xs_pur xs_pen:xs_saji,xp_hon xs_haguru:xs_neji,xs_pen xs_tsubame:xs_kasa,xs_fuku xg_dango:xg_hiyoko,xp_kin xg_saifu:xg_pon,xg_hiyoko xg_hana:xg_dango,xp_kin xg_neji:xg_saifu,xg_buta xg_hachi2:xg_hana,xg_hachi xg_koi:xg_saifu,xg_shika`.split(/\s+/).forEach(x=>{const[c,p]=x.split(':'),[a,b]=p.split(','),R={c,a,b};REC.push(R);(RECC[c]=RECC[c]||[]).push(R);for(const q of[a,b])(RECP[q]=RECP[q]||[]).push(R)});
+`
+xs_kagami|鏡面の銀姫ミロワール|angel|光|b|mirror|eaf0fa,b8a0e0|7|1|11|0|のぞいた人の、いちばんがんばっていた日の姿をうつす鏡の姫|s
+xs_same|白銀ノコギリのギンジョーズ|aqua|水|q|jaws|d6e2ee,3f78a8|8|2|16|0|海の底で、古い本ばかり食べているサメ。だから、だれよりも物知り|s
+xs_kikai|銀装騎兵アルゲンタム|machine|雷|b|tank|dce4ef,e05a4a|9|2|24|0|ぜんぶの戦いを記録している銀の機械兵。まけた試合を、いちばんくり返し見る|s
+xs_ookami|霜月の銀狼シモハクロウ|beast|氷|q|snow|edf3fc,7f8fd0|10|2|34|0|最初の霜がおりた朝にだけ、丘の上でほえる。声を聞くと、目がさえて眠れない|s
+xs_tou|白銀灯台のアカツキギン|block|光|b|sun|e8eef7,ff9a5a|11|3|50|0|朝日をいちばんに受けとる銀の灯台。てっぺんまで登った人は、すこし大人になる|s
+xs_maou|銀冠の魔将グランギス|demon|闇|h|horn|dde2f0,8a2f6a|12|1|75|0|勝った相手の弱点を、ていねいに手紙で教えてくれる、まめな魔将|s
+xs_hoshi|星海の銀竜アルギュロン|dragon|霊|d|comet|eaf0fc,5a7fe0|13|3|120|0|星と星のあいだを泳ぐ銀の竜。通ったあとには、銀色の知恵の輪がのこる|s
+xg_ebisu|商い上手のエビスガネ|human|水|b|fishing|f6c840,d8503a|7|1|3|12|釣った魚を、買った値段の三倍で売る名人。おまけも三倍つけてくれる|g
+xg_neko|招福金虎のコトラマル|beast|土|q|bell|ffc93a,2a2430|8|1|4|15|お店の前でひるねをするだけで、お客さんが列をつくる小さな金の虎|g
+xg_kabuto|黄金兜のカブキンド|bug|火|q|armor|f8c030,a83a2a|9|2|6|18|角で小判をはじいて遊ぶ、黄金の甲虫。はじいた小判は、だいたい行方不明|g
+xg_fune|宝船のタカラマル|ride|風|v|ship|ffce40,d84a5a|10|3|8|22|初夢の夜に、窓の外を通りすぎていく宝船。手をふると、なにか投げてくれる|g
+xg_oni|金棒鬼のオウゴンキ|aya|鋼|h|hammer|f5c238,6a3a9a|11|2|10|26|金棒をふるたびに、火花のかわりに金粉がちる鬼。節分の豆も、金にかわる|g
+xg_shiro|黄金城のキンシャチホコ|block|光|b|gate|ffd040,3f6fb0|12|4|13|30|屋根の上から、城下町の売上をぜんぶ見ている黄金の城。いちども赤字がない|g
+xg_ryuu|億万の金竜オクマンドラ|dragon|火|d|crown|ffcc2e,b03a3a|13|3|18|36|ねがえりを打つと、山がひとつ金貨の山に変わる。本人は、ただ寝ぼけているだけ|g
+`.trim().split('\n').forEach((l,i)=>{const[id,n,f,e,b,mo,co,r,z,X,G,d,kd]=l.split('|');SP[id]={id,n,f,e,z:+z,r:+r,t:'star',t2:'buff',d:d+'。',ro:'助',st:3,no:9143+i,w:[],xp:14,xX:+X*1e4,xG:+G*1e3,ph:1,b,mo,co:co.split(',').map(c=>'#'+c),k:2,kd};XPM.push(id)});
+`xs_kagami:xs_kishi,xs_tsubame xs_same:xs_uo,xs_fuku xs_kikai:xs_haguru,xs_kagami xs_ookami:xs_okami,xs_kitsu xs_tou:xs_tokei,xs_kikai xs_maou:xs_ran,xs_ookami xs_hoshi:xs_ryu,xs_tou xg_ebisu:xg_koi,xp_tori xg_neko:xg_pon,xg_ebisu xg_kabuto:xg_hachi2,xg_go xg_fune:xg_ebisu,xg_ryu xg_oni:xg_neko,xg_koto xg_shiro:xg_tou,xg_fune xg_ryuu:xg_ryu,xg_oni`.split(/\s+/).forEach(x=>{const[c,p]=x.split(':'),[a,b]=p.split(','),R={c,a,b};REC.push(R);(RECC[c]=RECC[c]||[]).push(R);for(const q of[a,b])(RECP[q]=RECP[q]||[]).push(R)});
 const KDG=['xp_kin','xp_tori','xp_hako','xp_ou'];for(const i of XPM)if(!SP[i].kd)SP[i].kd=KDG.includes(i)?'g':'s';
 /* 配合の組み合わせ */
 `xp_kin:g131_1,g148_1 xp_tori:g83_1,g88_1 xp_hako:g133_1,g26_1 xp_ou:g73_2,g194_2 xg_buta:g148_1,g207_1 xg_ryu:g101_2,g194_2

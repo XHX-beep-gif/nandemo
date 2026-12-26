@@ -208,7 +208,35 @@ function aura(b,s,x0){const d=s.ds,co=s.co||[FAM[s.f][1],EL[s.e][0]],r=pw3(s),t=
  b.o=1}
 const stc=s=>{const c=s.co;if(!s.g||s.bb)return c;const w=x=>x=='#ffffff';return s.k==3&&hsh(LN[s.li][0])%3==0&&!w(c[0])&&!w(c[1])?[mixc(c[1],c[0],.15),c[0]]:s.k==2?[mixc(c[0],w(c[0])?'#c8d0e8':'#1a1030',.12),c[1]]:s.k==1?[mixc(c[0],'#ffffff',.14),c[1]]:c};
 /* 手づくりの子のうち、主役級は新しい体に：体 形 色 */
-const HM={};`xs_tetsu Kt shield d6dde8 6f7f9c
+const HM={};`xs_suzu c0 bell dfe6f0 8fa8c8
+xs_saji c0 spoon e6ebf4 a8b8cc
+xs_ari b2 gear d8e0ea 7c8aa0
+xs_kasa c0 umbrella dbe6f2 6f9cc8
+xs_pen c0 pencil e2e8f2 5a6f9c
+xs_haguru c0 gear d4dce8 c0a060
+xs_tsubame b5 feather e4eaf4 4f78b8
+xg_dango c0 mochi f4c84a d89a3a
+xg_hiyoko c0 coin ffd84a fff0b0
+xg_saifu c0 briefcase eab83a 5f9a4a
+xg_hana c0 flower ffce3a 8a5a2a
+xg_neji c0 wrench f2c040 8a94a8
+xg_hachi2 b2 drop ffc62a 7a4a1a
+xg_koi Fi fishy ffcc40 fff4d0
+xs_kagami b3 mirror eaf0fa b8a0e0
+xs_same Fi jaws d6e2ee 3f78a8
+xs_kikai Rm tank dce4ef e05a4a
+xs_ookami a7 snow edf3fc 7f8fd0
+xs_tou a1 sun e8eef7 ff9a5a
+xs_maou Kd horn dde2f0 8a2f6a
+xs_hoshi Dg comet eaf0fc 5a7fe0
+xg_ebisu a9 fishing f6c840 d8503a
+xg_neko Bl bell ffc93a 2a2430
+xg_kabuto b2 armor f8c030 a83a2a
+xg_fune Vs ship ffce40 d84a5a
+xg_oni Kj hammer f5c238 6a3a9a
+xg_shiro Kc gate ffd040 3f6fb0
+xg_ryuu b7 crown ffcc2e b03a3a
+xs_tetsu Kt shield d6dde8 6f7f9c
 xs_yami Um moon e6eaf6 5a5f9c
 xs_arashi b4 bolt e2e9f4 4fa0c0
 xs_mine Dg snow eef3fb 7f9cd8
@@ -526,8 +554,10 @@ b5(b,l,r,s,k,h,c){const m=c[0],a=c[1],d=mixc(m,DK,.42),w=mixc(m,'#ffffff',.62);b
 b6(b,l,r,s,k,h,c){const m=c[0],a=c[1],d=mixc(m,DK,.45),w=mixc(m,'#ffffff',.62),P=[],R_=[];for(let i=0;i<=16;i++){const t=-2.5+i*.235;P.push([Math.sin(t+PI)*-1.02+.1,1.3-Math.cos(t+.42)*1.02,-.06]);R_.push(.03+.25*Math.sin(i/16*PI))}bone(b,P,R_,mixc(a,'#fff2b8',.45),10);bone(b,[[.0,.62,.14],[.02,1.0,.12],[.02,1.26,.1]],[.26,.24,.16],m,10);ball(b,.02,1.56,.12,.32,w,1,.98,.95,13);ball(b,.02,1.66,.02,.34,d,1.05,.95,.9,12);bone(b,[[.02,1.86,.02],[.16,2.2,-.06],[.48,2.16,-.02]],[.3,.16,.03],m,9);ball(b,.52,2.14,0,.09,'#ffe58a');eyeC(b,CLS,1.56,.41,.12,.07,'#1d1630',.02,h);for(const e of[-1,1]){bone(b,[[.02+e*.2,1.14,.14],[.02+e*.5,1.0,.3],[.02+e*.56,1.26,.42]],[.08,.07,.05],m,7);bone(b,[[.02+e*.14,.62,.26],[.02+e*.18,.56,.6],[.02+e*.16,.26,.66]],[.11,.09,.07],d,7);ball(b,.02+e*.16,.2,.7,.1,a,1,.7,1.3)}for(let i=0;i<4+k;i++){const t=i*1.9+h*.2;b.o=0;b.oct(Math.sin(t)*1.0,.7+(i*.41)%1.7,.3*Math.cos(t),.08,i%2?'#ffe58a':'#ffffff',1.3);b.o=1}lim(b,[-.72,1.9,.05],[-.72,2.26,.05],.01,.01,'#fff');b.oct(-.72,1.8,.05,.13,'#ffe58a',1);mot(b,s,.62,1.36,.48,.4);return[2.45,0,.25]},
 /* 首が二つある竜 */
 b7(b,l,r,s,k,h,c){const m=c[0],a=c[1],d=mixc(m,DK,.45),w=mixc(m,'#ffffff',.5);bone(b,[[0,.62,-.75],[0,.86,-.1],[0,.9,.32]],[.32,.52,.44],m,12);ball(b,0,.66,.16,.4,w,1.05,.9,1.1);bone(b,[[0,.62,-.8],[.14,.5,-1.3],[-.1,.66,-1.72],[.06,.92,-1.96]],[.28,.2,.12,.02],m,9);for(let i=0;i<4;i++)spk(b,[0,1.3-i*.12,-.1-i*.3],[0,1.62-i*.16,-.22-i*.3],.1,a);for(const e of[-1,1]){for(const z of[-.42,.4]){bone(b,[[e*.36,.68,z],[e*.5,.34,z+.08],[e*.48,.08,z+.12]],[.2,.14,.13],m,8);for(let i=0;i<3;i++)spk(b,[e*.48+(i-1)*.09,.07,z+.22],[e*.48+(i-1)*.11,.03,z+.38],.04,'#fff6e0',5)}const X=e*.52,Y=e>0?2.05:1.82,c1=e>0?m:mixc(m,a,.45);bone(b,[[e*.18,1.1,.36],[e*.46,1.42,.5],[X,Y-.1,.46]],[.25,.17,.15],c1,9);ball(b,X,Y,.54,.23,c1,1,.88,1.1);bone(b,[[X,Y-.02,.68],[X,Y-.08,1.0]],[.17,.1],c1,8);b.box(X,Y-.16,.86,.2,.05,.34,w);for(const q of[-1,1]){bone(b,[[X+q*.12,Y+.14,.46],[X+q*.24,Y+.4,.3],[X+q*.22,Y+.6,.36]],[.07,.05,.01],a,6);ball(b,X+q*.05,Y+.02,1.07,.03,DK)}eyeC(b,CLS,Y+.06,.74,.13,.055,'#1d1630',X,h+(e>0?0:1));if(k>0)pl(b,mir([[0,0],[.5,.62],[1.2,.7],[.98,.2],[.6,.12],[.3,-.12]],e),a,{x:e*.22,y:1.16,z:-.34,ry:e*.4,rx:-.12,d:.05})}mot(b,s,0,1.0,.78,.44);return[2.6,0,.4]},
+/* 小さなまる玉の子。モチーフを、頭に大きくのせている */
+c0(b,l,r,s,k,h,c){const m=c[0],a=c[1],d=mixc(m,DK,.4),v=h%3;ball(b,0,.62,0,.56,m,1.05,v?.92:1.05,.95,16);ball(b,0,.5,.2,.42,mixc(m,'#ffffff',.6),.95,.85,.9,13);for(const e of[-1,1]){ball(b,e*.27,.09,.12,.17,d,1,.6,1.4,9);bone(b,[[e*.5,.7,.05],[e*.76,.74+v*.12,.14],[e*.8,1.0+v*.1,.2]],[.09,.08,.06],m,7);ball(b,e*.8,1.05+v*.1,.2,.1,a);b.o=0;b.sph(e*.33,.52,.46,.07,'#ff9a9a',1,.6,.4);b.o=1}b.o=0;for(const e of[-1,1])b.sph(e*.2,.76,.5,.085,'#1d1630',1,1.35,.5).sph(e*.2+.025,.8,.54,.03,'#ffffff');b.box(0,.6,.55,.1,.03,.03,'#1d1630');b.o=1;if(v==1)bone(b,[[0,.4,-.46],[0,.5,-.8],[.12,.78,-.92]],[.12,.09,.02],a,7);if(v==2)for(const e of[-1,1])pl(b,mir([[0,0],[.5,.3],[.42,-.08],[.2,-.16]],e),a,{x:e*.3,y:.8,z:-.36,ry:e*.4,d:.05});mot(b,s,0,1.2,0,1.05,0);return[2.1,0,.2]},
 });
-const NBG={b0:'ride machine tool block',b1:'ghost aya tool mono god food',b2:'bug',b3:'angel human nature mono',b4:'hero demon ride',b5:'bird angel god beast',b6:'cosmo aya angel human ghost',b7:'dragon demon disas aqua'},
+const NBG={b0:'ride machine tool block',b1:'ghost aya tool mono god food',b2:'bug',b3:'angel human nature mono',b4:'hero demon ride',b5:'bird god',b6:'cosmo aya angel human ghost',b7:'dragon demon disas aqua'},
 nb3=s=>{if(!s.g||s.li<1628)return 0;const L=Object.keys(NBG).filter(q=>NBG[q].split(' ').includes(s.f)),u=(Math.imul(hsh('b15'+s.li)+7,2654435761)>>>0)>>>7;return L.length&&u%100<38?L[(u>>>8)%L.length]:0};
 for(const id in SP){const s=SP[id],old=MK[id];if(!old)continue;const hm=HM[id];let S=hm?{...s,...hm,k:Math.min(3,Math.max(1,s.r/3|0))}:s;s.bz=hm?hm.bb:nb3(s)||nb2(s,bodyOf(s))||nbod(s,bodyOf(s));if(has('Sg Sw Lb Un Ug Va Vc Vh Lg L2 S2 S3 S5 K5 T2 V2 X3 Y3 O3 E2 a5 a8 b6',s.bz)||s.bz=='Sd')FLT[id]=1;
  MK[id]=(b,l,r)=>{CLS=s.ds;EH=hsh(id);const S0=S,vc=VRY[id]&&VRY[id][5];if(vc){S=Object.assign({},S0,{co:rcol(s,S0.co,vc)});s.co0=s.co0||s.co;s.co=S.co}try{const N=N9[s.bz];if(N)N(b,l,r,S,S.k,hsh(s.g?LN[s.li][0]:id)+(s.g?[0,0,1,6][s.k]:0),jewel(s,(PAL[s.ds]||PAL.k)(stc(S))));else old(b,l,r)}finally{CLS='k';if(vc){s.co=s.co0;S=S0}}if(VRY[id])vary(b,S,VRY[id]);
