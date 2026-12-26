@@ -277,6 +277,7 @@ asatori Ls sun ffb860 ff7a5a
 masquerade Fc mask 7a2f5a ffe0a0
 reijo Lg fan b03060 ffc0d8`.split('\n').forEach(l=>{const[i,bb,mo,a,c]=l.split(' ');HM[i]={bb,mo,b:'j',co:['#'+a,'#'+c],k:0}});
 const FLT={};/* ふわふわ浮く体 */
+for(const id in SP)if(SP[id].rv&&!MK[id])MK[id]=()=>{};
 for(const id in SP){const s=SP[id],old=MK[id];if(!old)continue;const hm=HM[id],S=hm?{...s,...hm,k:Math.min(3,Math.max(1,s.r/3|0))}:s;s.bz=hm?hm.bb:bodyOf(s);if(has('Sg Sw Lb Un Ug Va Vc Vh Lg',s.bz)||s.bz=='Sd')FLT[id]=1;
  MK[id]=(b,l,r)=>{CLS=s.ds;EH=hsh(id);try{const N=N9[s.bz];if(N)N(b,l,r,S,S.k,hsh(s.g?LN[s.li][0]:id)+(s.g?[0,0,1,6][s.k]:0),(PAL[s.ds]||PAL.k)(stc(S)));else old(b,l,r)}finally{CLS='k'}
   const x=new T.Box3,v=V();for(let i=0;i<b.p.length;i+=3)x.expandByPoint(v.set(b.p[i],b.p[i+1],b.p[i+2]));b.bb=x;aura(b,S)}}
