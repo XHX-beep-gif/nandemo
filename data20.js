@@ -14,3 +14,14 @@ sn_hoshi|落星の鍛冶神ヴェルカナ|god|鋼|3|14|R|hammer|3a3a5a,ffb84a|�
 sn_ki|空白の創り手イレイザス|disas|無|4|15|X|book|f4f4fa,2a2a3a|なかったことに|shiny:15|10|書かれていない部屋|11|0||世界の書きまちがいを、消しゴムで消してまわる。ときどき、町ごと|壁の文字が、端から順に、消えていく。|Sw|s
 sn_owa|始まりを待つ巨竜エタニティア|dragon|光|4|16|D|star|ffffff,ffc86a|つぎの世界の、はじめの朝|exp:10|11|世界のいちばんはじ|12|1||この世界が終わったあと、つぎの世界を作る係。出番が来ないことを、だれよりも願っている|地平線だと思っていた線が、まぶたのように、ひらいた。|Sd|s
 `.trim().split('\n').forEach((l,i)=>{const[id,n,f,e,z,r,b,mo,co,sk,bl,w,pn,ch,lg,cd,d,ev,bb,ds]=l.split('|'),[bk,bv]=bl.split(':'),T0=TR[ELT[e]][1],t='SN'+i;TR[t]=[(lg>0?'伝説の':'幻の')+TR[ELT[e]][0],T0.slice(0,4).map(s=>({...s,p:s.p*1.08})).concat({n:sk,k:'pm'[i%2],p:2.05,mp:28,all:true,el:e=='無'?'':e,x:{db:['atk',.85]},sp:true})];SP[id]={id,n,f,e,z:+z,r:+r,t,t2:'roar',d:d+'。',ro:'攻',st:4,no:9043+i,w:[],lg:lg>0?1:0,ph:1,b,mo,co:co.split(',').map(c=>'#'+c),k:3,ds,pt:pn,bb};LEG.push({id,w:+w,x:0,z:0,hd:0,pn,ch:+ch,ev,sk,bk,bv:+bv,i:LEG.length,sd:+w*3,cd})});
+/* 配合の頂点：4体配合だけで生まれる */
+`
+ap_ban|万象王ナンデモナール|god|光|3|star|ffd84a,7a3fd0|どんな子とも血がつながっている、すべての配合の行きつく先。むかし、名前のない一匹だったころを、いまも覚えている|攻|すべてをつなぐ手
+ap_yoru|終夜の女帝ヨルノハテ|demon|闇|2|moon|3a2f6a,ff7ab0|夜がいちばん深い所に住む女帝。朝を待つ人のために、星をひとつずつ、手でともしている|妨|明けない夜会
+ap_umi|原初海竜ウミノハジメ|dragon|水|4|wave|2f7fd0,a8f0e0|最初の雨がふった日に生まれた海竜。なみだの味を、だれよりもよく知っている|守|はじまりの海鳴り
+ap_ki|世界を抱く大樹オモイデノキ|nature|風|4|leaf|5a9a4a,ffd87a|葉の一枚ずつに、だれかの思い出がしまってある大樹。落ち葉は、かならず持ち主のところへ帰る|癒|千年の木もれ日
+ap_kikai|天機神ハグルマノキワミ|machine|雷|3|gear|c8d0e0,ffb02a|世界じゅうの歯車が、ひと晩だけ力をあわせて組み上げた神。朝になっても、だれも帰りたがらなかった|攻|億歯の大回転
+ap_hoshi|星海をわたる船アマノカジ|cosmo|霊|4|comet|5a6ad8,ffe88a|眠っている人の夢から夢へ、星の海をわたる船。乗った人は、朝、すこしだけ潮のにおいがする|助|天の川くだり
+ap_ken|剣の極みムミョウザン|human|鋼|1|sword|d8dee8,c8303a|刀をぬいたことが、いちどもない剣の達人。ぬこうとすると、相手がみんな、友だちになってしまう|攻|ぬかずの一刀
+ap_tori|暁の鳳凰アケボノオオトリ|bird|火|2|sun|ff7a2a,ffe06a|毎朝いちばんに飛んで、太陽を起こしに行く鳥。寝ぼうした日は、世界じゅうが寝ぼうする|癒|夜明けの大羽ばたき
+`.trim().split('\n').forEach((l,i)=>{const[id,n,f,e,z,mo,co,d,ro,sk]=l.split('|'),T0=TR[ELT[e]][1],t='AP'+i;TR[t]=['頂点の'+TR[ELT[e]][0],T0.slice(0,4).map(s=>({...s,p:s.p*1.12})).concat({n:sk,k:'pm'[i%2],p:2.25,mp:30,all:true,el:e=='無'?'':e,x:{db:['atk',.82]},sp:true})];SP[id]={id,n,f,e,z:+z,r:17,t,t2:'roar',d:d+'。',ro,st:5,no:9157+i,w:[],xo:'xq',pt:'4体配合だけ',b:'b',mo,co:co.split(',').map(c=>'#'+c),k:3}});

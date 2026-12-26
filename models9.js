@@ -208,7 +208,15 @@ function aura(b,s,x0){const d=s.ds,co=s.co||[FAM[s.f][1],EL[s.e][0]],r=pw3(s),t=
  b.o=1}
 const stc=s=>{const c=s.co;if(!s.g||s.bb)return c;const w=x=>x=='#ffffff';return s.k==3&&hsh(LN[s.li][0])%3==0&&!w(c[0])&&!w(c[1])?[mixc(c[1],c[0],.15),c[0]]:s.k==2?[mixc(c[0],w(c[0])?'#c8d0e8':'#1a1030',.12),c[1]]:s.k==1?[mixc(c[0],'#ffffff',.14),c[1]]:c};
 /* 手づくりの子のうち、主役級は新しい体に：体 形 色 */
-const HM={};`xs_suzu c0 bell dfe6f0 8fa8c8
+const HM={};`ap_ban Kd star ffd84a 7a3fd0
+ap_yoru Um moon 3a2f6a ff7ab0
+ap_umi Dg wave 2f7fd0 a8f0e0
+ap_ki a4 leaf 5a9a4a ffd87a
+ap_kikai Rm gear c8d0e0 ffb02a
+ap_hoshi Vs comet 5a6ad8 ffe88a
+ap_ken Fk sword d8dee8 c8303a
+ap_tori Br sun ff7a2a ffe06a
+xs_suzu c0 bell dfe6f0 8fa8c8
 xs_saji c0 spoon e6ebf4 a8b8cc
 xs_ari b2 gear d8e0ea 7c8aa0
 xs_kasa c0 umbrella dbe6f2 6f9cc8
@@ -509,7 +517,7 @@ rcol=(s,c,v)=>{if(!v||!c||RCW.test(s.n)&&v!=3)return c;const f=(x,g)=>{const q={
 /* 美しい・神秘の子は淡い色が多いので、3体に2体は、宝石のような濃い色にする（白・雪・銀などの名前の子はそのまま） */
 const jewel=(s,p)=>{if(s.ds!='b'&&s.ds!='s'||s.ph||s.rv||/白|雪|氷|銀|霜|真珠|光/.test(s.n))return p;const v=hsh('jw'+s.id)%3;if(!v)return p;const f=(c,l,u)=>{const q={h:0,s:0,l:0},C=new T.Color(c);C.getHSL(q);if(q.s<.06)q.h=(s.no*.618)%1;return'#'+C.setHSL(q.h,clamp(Math.max(q.s*1.25,u),0,.9),q.l*.25+l).getHexString()};return v==1?[f(p[0],.36,.5),f(p[1],.52,.55),p[2]]:[f(p[0],.17,.5),f(p[1],.5,.65),p[2]]};
 const FLT={};/* ふわふわ浮く体 */
-for(const id in SP)if(SP[id].rv&&!MK[id])MK[id]=()=>{};
+for(const id in SP)if((SP[id].rv||SP[id].xo=='xq')&&!MK[id])MK[id]=()=>{};
 /* ===== 14.x で増えた体：新しい系統（1381番から先）だけが使う。前からいる子の姿は変わらない ===== */
 Object.assign(N9,{
 /* 五重の塔が立ち上がった者 */
@@ -559,7 +567,24 @@ c0(b,l,r,s,k,h,c){const m=c[0],a=c[1],d=mixc(m,DK,.4),v=h%3;ball(b,0,.62,0,.56,m
 });
 const NBG={b0:'ride machine tool block',b1:'ghost aya tool mono god food',b2:'bug',b3:'angel human nature mono',b4:'hero demon ride',b5:'bird god',b6:'cosmo aya angel human ghost',b7:'dragon demon disas aqua'},
 nb3=s=>{if(!s.g||s.li<1628)return 0;const L=Object.keys(NBG).filter(q=>NBG[q].split(' ').includes(s.f)),u=(Math.imul(hsh('b15'+s.li)+7,2654435761)>>>0)>>>7;return L.length&&u%100<38?L[(u>>>8)%L.length]:0};
-for(const id in SP){const s=SP[id],old=MK[id];if(!old)continue;const hm=HM[id];let S=hm?{...s,...hm,k:Math.min(3,Math.max(1,s.r/3|0))}:s;s.bz=hm?hm.bb:nb3(s)||nb2(s,bodyOf(s))||nbod(s,bodyOf(s));if(has('Sg Sw Lb Un Ug Va Vc Vh Lg L2 S2 S3 S5 K5 T2 V2 X3 Y3 O3 E2 a5 a8 b6',s.bz)||s.bz=='Sd')FLT[id]=1;
+/* ===== 15.0 で増えた体（1875番から先） ===== */
+Object.assign(N9,{
+/* 三本足の、大きなレンズの観測者 */
+d1(b,l,r,s,k,h,c){const m=c[0],a=c[1],d=mixc(m,DK,.5);for(let i=0;i<3;i++){const t=i*2.094+PI/6+PI/2*0;bone(b,[[0,1.15,0],[Math.sin(t)*.42,.7,Math.cos(t)*.42],[Math.sin(t)*.82,.05,Math.cos(t)*.78]],[.1,.075,.06],d,7);ball(b,Math.sin(t)*.84,.06,Math.cos(t)*.8,.12,a,1,.6,1,8)}b.cyl(0,1.2,0,.24,.16,.2,a,0,0,0,12);b.box(0,1.66,-.06,.98,.74,.7,m).box(0,2.08,-.06,.62,.14,.42,d).box(.32,2.2,-.06,.16,.14,.16,a);b.cyl(0,1.66,.42,.36,.4,.3,d,PI/2,0,0,18);b.o=0;b.cyl(0,1.66,.59,.27,.27,.03,'#cfeeff',PI/2,0,0,18);b.o=1;b.o=0;b.sph(.1,1.76,.62,.06,'#ffffff');b.o=1;eyeC(b,CLS,1.66,.62,.11,.075,'#1d1630',0,h);for(const e of[-1,1]){bone(b,[[e*.5,1.6,0],[e*.86,1.42,.16],[e*.98,1.7,.32]],[.08,.07,.05],d,7);ball(b,e*.99,1.76,.34,.11,m);pl(b,mir([[0,0],[.34,.3],[.3,-.1]],e),a,{x:e*.44,y:2.0,z:-.2,d:.05})}mot(b,s,.99,1.9,.36,.4);return[2.45,0,.25]},
+/* とぐろを巻いた大蛇 */
+d2(b,l,r,s,k,h,c){const m=c[0],a=c[1],w=mixc(m,'#ffffff',.55),P=[],R_=[];for(let i=0;i<=26;i++){const t=i*.52,q=1.02-i*.022;P.push([Math.sin(t)*q,.2+i*.028,Math.cos(t)*q-.05]);R_.push(i<3?.05+i*.06:.25)}bone(b,P,R_,m,10);bone(b,[[.35,.86,-.35],[.22,1.36,-.42],[0,1.78,-.12],[0,2.0,.2]],[.27,.26,.24,.2],m,11);for(let i=0;i<5;i++)ball(b,.1-i*.02,1.2+i*.17,-.16+i*.06,.17-i*.008,w,1.1,.55,.6,8);ball(b,0,2.06,.4,.29,m,1.08,.78,1.2,13);bone(b,[[0,2.0,.6],[0,1.94,.86]],[.2,.09],m,9);bone(b,[[0,1.9,.9],[0,1.86,1.12],[.08,1.92,1.2]],[.025,.02,.005],'#ff5d7a',5);eyeC(b,CLS=='k'?'b':CLS,2.14,.66,.17,.07,'#1d1630',0,h);for(const e of[-1,1]){pl(b,mir([[0,-.2],[.62,.1],[.7,.5],[.36,.42],[0,.34]],e),a,{x:e*.14,y:1.86,z:.08,ry:e*.45,d:.06});bone(b,[[e*.14,2.24,.28],[e*.3,2.5,.12],[e*.26,2.74,.16]],[.07,.05,.01],a,6)}for(let i=0;i<7;i++){const t=i*1.04+4;b.oct(Math.sin(t)*.98,.62,Math.cos(t)*.95,.1,a,.7)}mot(b,s,0,2.5,.3,.36);return[2.75,0,.3]},
+/* 背中に島をのせた大ガメ */
+d3(b,l,r,s,k,h,c){const m=c[0],a=c[1],d=mixc(m,DK,.4),w=mixc(m,'#ffffff',.5);ball(b,0,.82,-.1,.86,d,1.08,.6,1.12,16);b.cyl(0,.62,-.1,.98,.9,.16,mixc(d,'#ffffff',.2),0,0,0,20);for(let i=0;i<6;i++){const t=i*1.047;b.oct(Math.sin(t)*.66,1.02,-.1+Math.cos(t)*.7,.2,mixc(m,a,.35),.6)}b.cone(-.1,1.62,-.24,.46,.9,a,0,0,0,7).cone(-.1,1.98,-.24,.17,.32,'#ffffff',0,0,0,7).cone(.4,1.4,.06,.26,.5,mixc(a,DK,.2),0,0,0,6);for(const[x,z]of[[-.52,.24],[.12,.34],[.48,-.4]])b.cyl(x,1.36,z,.04,.05,.26,'#7a5230'),ball(b,x,1.58,z,.17,'#5fbf5a',1,1,1,8);for(const e of[-1,1])for(const z of[.52,-.72]){bone(b,[[e*.62,.58,z*.8],[e*.94,.32,z],[e*.98,.08,z+.06]],[.24,.2,.19],w,9);ball(b,e*.98,.07,z+.14,.17,w,1,.5,1.3,8)}bone(b,[[0,.66,.8],[0,.84,1.1],[0,1.06,1.26]],[.24,.2,.19],w,10);ball(b,0,1.14,1.36,.27,w,1,.9,1.05,12);eyeC(b,CLS,1.18,1.58,.13,.075,'#1d1630',0,h);bone(b,[[0,.6,-1.0],[0,.5,-1.36]],[.14,.02],w,7);if(k>1)for(let i=0;i<3;i++)ball(b,-.5+i*.4,2.2+i*.12,-.3,.16,'#ffffff',1.5,.7,1,8);mot(b,s,.02,.66,.94,.32);return[2.3,0,.4]},
+/* 六本のうでを持つ者 */
+d4(b,l,r,s,k,h,c){const m=c[0],a=c[1],d=mixc(m,DK,.45),g='#ffd23a';b.tor(0,1.72,-.22,.62,.045,g);if(k>0)for(let i=0;i<10;i++){const t=i*.628;b.cone(Math.sin(t)*.76,1.72+Math.cos(t)*.76,-.22,.06,.22,a,0,0,-t)}bone(b,[[0,.62,0],[0,1.06,0],[0,1.42,.02]],[.3,.28,.32],m,11);for(const e of[-1,1]){bone(b,[[e*.16,.62,.02],[e*.52,.42,.34],[e*.1,.24,.56]],[.19,.17,.12],d,9);for(let i=0;i<3;i++){const t=.5+i*.62,L=.92,x=Math.sin(t+.25),y=-Math.cos(t+.25);bone(b,[[e*.26,1.42-i*.02,-.02],[e*(.26+x*L*.55),1.42+y*L*.5+.1,.1+(2-i)*.06],[e*(.26+x*L*1.02),1.46+y*L*.94+(i?.18:.3),.26]],[.1,.085,.065],i%2?mixc(m,a,.25):m,7);ball(b,e*(.26+x*L*1.04),1.5+y*L*.95+(i?.2:.32),.28,.1,m);if(i==2)b.oct(e*(.26+x*L*1.06),1.78+y*L*.95+.2,.28,.12,a,1.4);if(i==1)b.tor(e*(.26+x*L*1.04),1.52+y*L*.95+.36,.28,.13,.03,g)}}b.cyl(0,.76,0,.36,.44,.26,a,0,0,0,14);b.cyl(0,1.34,.06,.27,.34,.08,g,0,0,0,14);ball(b,0,1.8,.06,.29,m,1,1.05,.95,13);b.cone(0,2.2,.02,.2,.36,g,0,0,0,10);ball(b,0,2.4,.02,.08,a);eyeC(b,CLS,1.82,.33,.12,.055,'#1d1630',0,h);b.oct(0,1.98,.34,.05,'#ff5d4a',1.2);mot(b,s,0,.5,.62,.4);return[2.6,0,.25]},
+/* 大きな四枚羽の、ちょう */
+d5(b,l,r,s,k,h,c){const m=c[0],a=c[1],d=mixc(m,DK,.5),w=mixc(a,'#ffffff',.5),Y=1.2;bone(b,[[0,Y-.52,-.06],[0,Y-.1,0],[0,Y+.26,.06]],[.07,.15,.17],d,9);ball(b,0,Y+.5,.12,.22,d,1,.95,.95,12);for(const e of[-1,1]){pl(b,mir([[0,0],[.42,.86],[1.02,1.16],[1.34,.78],[1.1,.2],[.5,-.06]],e),m,{x:e*.08,y:Y+.1,z:-.06,ry:e*.26,d:.05});pl(b,mir([[.22,.24],[.6,.84],[1.0,.92],[1.12,.66],[.84,.24]],e),a,{x:e*.08,y:Y+.1,z:-.02,ry:e*.26,d:.04});pl(b,mir([[0,0],[.62,-.02],[1.02,-.42],[.86,-.92],[.5,-1.02],[.26,-.6]],e),m,{x:e*.08,y:Y,z:-.1,ry:e*.26,d:.05});pl(b,mir([[.2,-.12],[.62,-.16],[.8,-.5],[.62,-.78],[.4,-.5]],e),w,{x:e*.08,y:Y,z:-.06,ry:e*.26,d:.04});ball(b,e*.86,Y+.92,.2,.13,w,1,1,.3);ball(b,e*.86,Y+.92,.23,.07,d,1,1,.3);bone(b,[[e*.08,Y+.68,.16],[e*.26,Y+1.02,.2],[e*.44,Y+1.08,.26]],[.03,.025,.02],d,5);ball(b,e*.46,Y+1.09,.27,.06,a);bone(b,[[e*.12,Y+.14,.12],[e*.34,Y-.02,.3],[e*.28,Y+.2,.42]],[.05,.04,.03],d,6)}eyeC(b,CLS,Y+.53,.33,.12,.075,'#1d1630',0,h);for(let i=0;i<5+k;i++){const t=i*2.1;b.o=0;b.sph(Math.sin(t)*1.2,.3+i*.32,Math.cos(t)*.4,.04,w);b.o=1}mot(b,s,0,Y-.16,.3,.34);return[2.5,0,.3]},
+/* つぼから立ちのぼる者 */
+d6(b,l,r,s,k,h,c){const m=c[0],a=c[1],d=mixc(a,DK,.35),w=mixc(m,'#ffffff',.4),g='#ffd23a';ball(b,0,.42,0,.52,a,1.1,.78,1.1,16);b.cyl(0,.06,0,.36,.42,.12,d,0,0,0,16).cyl(0,.84,0,.3,.22,.2,d,0,0,0,16);b.tor(0,.94,0,.29,.05,g,PI/2);b.tor(0,.44,0,.575,.035,g,PI/2);for(const e of[-1,1])b.tor(e*.66,.56,0,.17,.045,g);bone(b,[[.02,.9,0],[-.22,1.12,.02],[.16,1.36,0],[0,1.66,.02]],[.14,.24,.3,.4],m,11);ball(b,0,1.74,.02,.42,m,1.15,.82,.85,13);for(const e of[-1,1]){bone(b,[[e*.42,1.82,.02],[e*.86,1.64,.16],[e*.66,1.44,.46]],[.15,.13,.09],m,9);b.cyl(e*.74,1.52,.34,.13,.13,.1,g,PI/3,0,e*.5,10);ball(b,e*.6,1.42,.5,.13,w)}ball(b,0,2.2,.06,.29,w,1,1.05,.95,13);b.cyl(0,2.44,.02,.28,.31,.16,a,0,0,0,14);b.oct(0,2.48,.31,.08,g,1.2);bone(b,[[0,2.52,0],[.08,2.78,-.06],[.02,2.92,-.02]],[.17,.1,.02],a,8);eyeC(b,CLS,2.2,.34,.12,.065,'#1d1630',0,h);for(let i=0;i<4+k;i++){const t=i*1.8;ball(b,Math.sin(t)*(.5+i*.06),1.0+i*.14,Math.cos(t)*.34,.08,w,1.3,.8,1,7)}mot(b,s,0,.46,.6,.4);return[2.95,0,.25]},
+});
+const NBH={d1:'tool mono machine cosmo',d2:'dragon beast aqua disas demon',d3:'nature aqua block god beast',d4:'god demon aya',d5:'bug angel nature aya',d6:'ghost aya tool food mono'},
+nb4=s=>{if(!s.g||s.li<1875)return 0;const L=Object.keys(NBH).filter(q=>NBH[q].split(' ').includes(s.f)),u=(Math.imul(hsh('b16'+s.li)+3,2654435761)>>>0)>>>7;return L.length&&u%100<38?L[(u>>>8)%L.length]:0};
+for(const id in SP){const s=SP[id],old=MK[id];if(!old)continue;const hm=HM[id];let S=hm?{...s,...hm,k:Math.min(3,Math.max(1,s.r/3|0))}:s;s.bz=hm?hm.bb:nb4(s)||nb3(s)||nb2(s,bodyOf(s))||nbod(s,bodyOf(s));if(has('Sg Sw Lb Un Ug Va Vc Vh Lg L2 S2 S3 S5 K5 T2 V2 X3 Y3 O3 E2 a5 a8 b6',s.bz)||s.bz=='Sd')FLT[id]=1;
  MK[id]=(b,l,r)=>{CLS=s.ds;EH=hsh(id);const S0=S,vc=VRY[id]&&VRY[id][5];if(vc){S=Object.assign({},S0,{co:rcol(s,S0.co,vc)});s.co0=s.co0||s.co;s.co=S.co}try{const N=N9[s.bz];if(N)N(b,l,r,S,S.k,hsh(s.g?LN[s.li][0]:id)+(s.g?[0,0,1,6][s.k]:0),jewel(s,(PAL[s.ds]||PAL.k)(stc(S))));else old(b,l,r)}finally{CLS='k';if(vc){s.co=s.co0;S=S0}}if(VRY[id])vary(b,S,VRY[id]);
   const x=new T.Box3,v=V();for(let i=0;i<b.p.length;i+=3)x.expandByPoint(v.set(b.p[i],b.p[i+1],b.p[i+2]));b.bb=x;aura(b,S)}}
 /* 色ちがい：色だけでなく、しま模様と星のオーラがつく */
