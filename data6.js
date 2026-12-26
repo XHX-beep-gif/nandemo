@@ -58,7 +58,7 @@ ice|とけない氷|m:snow crystal|氷晶の盾|a|crystal|cut crit|氷
 book|しゃべるページ|m:book wand staff|賢者の書|w|book|exp shiny|無
 crown|王家の金|m:crown coin gem|王さまの冠|a|crown|gold gold|光
 cube|完全な立方体|b:K|次元のキューブ|c|dice|drop exp|無`.split('\n').forEach((l,i)=>{const[id,mn,by,n,s,k,e,el]=l.split('|'),[t,v]=by.split(':');MAT['x_'+id]={id:'x_'+id,n:mn,sp:1,t:1,by:t,v:v.split(' '),d:'特別な素材'};EQ['x_'+id]={id:'x_'+id,n,s,k,f:'',x:id,el:el||'',ef:e.split(' '),o:100+i}});
-MAT.gen={id:'gen',n:'創世のしずく',t:2,d:'特別ランクの相手、隠しダンジョン、マスターリーグ'};
+MAT.sai={id:'sai',n:'災いのかけら',t:2,d:'災害級と戦うと手に入る。災害級の配合に使う'};MAT.en={id:'en',n:'縁の結晶',t:2,d:'限定マスターに勝つと手に入る。星砕・創世の配合に使う'};MAT.gen={id:'gen',n:'創世のしずく',t:2,d:'特別ランクの相手、隠しダンジョン、マスターリーグ'};
 const XM=Object.values(MAT).filter(m=>m.sp),xmOf=s=>s.g?XM.filter(m=>m.v.includes(m.by=='b'?s.b:s.mo)):[],mtOf=s=>s.f+(s.r<4?0:s.r<8?1:2);
 /* 作るのに必要な素材：段階0〜2（特製は段階なし） */
 const NEEDM=(q,t)=>q.x?{['x_'+q.x]:4}:{[q.f+t]:[3,3,3][t],...(t?{[q.f+(t-1)]:3}:{})};
