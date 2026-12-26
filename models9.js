@@ -276,10 +276,53 @@ prisma Dg crystal b8e8ff ffa8e8
 asatori Ls sun ffb860 ff7a5a
 masquerade Fc mask 7a2f5a ffe0a0
 reijo Lg fan b03060 ffc0d8`.split('\n').forEach(l=>{const[i,bb,mo,a,c]=l.split(' ');HM[i]={bb,mo,b:'j',co:['#'+a,'#'+c],k:0}});
+/* ===== 見分けをつける ===== 似た姿の子に、体つき・模様・頭・背中の差をつける。
+   VRY[id]=[体つき, 模様, 頭, 背中, 色番号]（data19.js。vary.py が全員の絵をくらべて決める） */
+const hsl3=(h,s,l)=>'#'+new T.Color().setHSL(((h%1)+1)%1,s,l).getHexString();
+function vary(b,s,v){let[pr,pt,hd,bk,cn]=v;const P=b.p,C=b.c,W_=b.w,N0=P.length;let H=0,X=0,z0=9,z1=-9;for(let i=0;i<N0;i+=3){H=Math.max(H,P[i+1]);X=Math.max(X,Math.abs(P[i]));z0=Math.min(z0,P[i+2]);z1=Math.max(z1,P[i+2])}if(!H)return;if(pr==3||pr==4||pr==6||pr==8){let big=0;for(let i=0;i<N0&&!big;i+=9)if(W_[i/3]&&Math.max(P[i+1],P[i+4],P[i+7])-Math.min(P[i+1],P[i+4],P[i+7])>H*.4&&Math.max(Math.abs(P[i]),Math.abs(P[i+3]))>X*.4)big=1;if(big)pr=pr==3||pr==4?1:2}
+ const ss=(a,c,x)=>{x=clamp((x-a)/(c-a),0,1);return x*x*(3-2*x)},co=s.co||[FAM[s.f][1],EL[s.e][0]],h0={h:0,s:0,l:0};new T.Color(co[0]).getHSL(h0);if(h0.s<.2||h0.l>.9||h0.l<.12)new T.Color(co[1]||co[0]).getHSL(h0);if(h0.s<.15)h0.h=(s.no*.137)%1;const off=[.5,.33,.67,.17,.83,.42][cn%6],d=s.ds,
+ c3=d=='w'?hsl3(h0.h+off*.4,.68,.24):d=='u'?hsl3(h0.h+off,.5,.33):d=='b'?hsl3(h0.h+off,.72,.74):d=='s'?hsl3(h0.h+off,.68,.52):d=='c'?hsl3(h0.h+off,.82,.44):hsl3(h0.h+off,.85,.6),c4=mixc(c3,d=='w'||d=='u'?'#120a18':'#ffffff',.45);
+ /* 体つき */
+ for(let i=0;i<N0;i+=3){let x=P[i],y=P[i+1],z=P[i+2];const u=y/H;if(pr==1){x*=1.32;z*=1.22;y*=.86}else if(pr==2){x*=.8;z*=.84;y*=1.24}else if(pr==3){const k=1+.42*ss(.5,.7,u);x*=k;z*=k;y=y+Math.max(0,u-.55)*H*.3}else if(pr==4){const k=1+.45*(1-ss(.15,.6,u));x*=k;z*=k}else if(pr==5){z+=u*u*H*.32;y*=.94;x*=1.08}else if(pr==6){const k=1+.42*Math.exp(-Math.pow((u-.66)/.2,2))-.12*(1-ss(0,.4,u));x*=k;z*=1+(k-1)*.5}else if(pr==7){y*=.76;x*=1.2;z*=1.32}else if(pr==8){x+=Math.sin(u*5.2)*H*.075;y*=1.1}P[i]=x;P[i+1]=y;P[i+2]=z}
+ H=0;X=0;z0=9;z1=-9;for(let i=0;i<N0;i+=3){H=Math.max(H,P[i+1]);X=Math.max(X,Math.abs(P[i]));z0=Math.min(z0,P[i+2]);z1=Math.max(z1,P[i+2])}
+ /* 模様：目や口（ふちなし）は塗らない */
+ if(pt){const a=new T.Color(c3),e=new T.Color(c4);for(let i=0;i<N0;i+=3){if(!W_[i/3])continue;const x=P[i]/H,y=P[i+1]/H,z=P[i+2]/H;let k=0;if(pt==1)k=Math.sin(y*26)>.25?1:0;else if(pt==2)k=Math.sin(x*17+1)*Math.sin(y*15+2)*Math.sin(z*16+.5)>.22?1:0;else if(pt==3)k=x>0?1:0;else if(pt==4)k=1-ss(.12,.62,y);else if(pt==5)k=y<.24||Math.abs(x)>X/H*.8?1:0;else if(pt==6)k=y>.62?1:0;else if(pt==7)k=Math.sin((x+y)*21)>.15?1:0;else if(pt==8)k=Math.sin(x*24+Math.sin(y*9)*1.6)>.35?1:0;else if(pt==9)k=(Math.floor(x*5+50)+Math.floor(y*6)+Math.floor(z*5+50))%2;else k=y>.3&&y<.52?1:0;if(k){const q=(i/9|0)%5==0&&pt<3?e:a,m=k*(pt==4?.94:.92);C[i]+=(q.r-C[i])*m;C[i+1]+=(q.g-C[i+1])*m;C[i+2]+=(q.b-C[i+2])*m}}}
+ /* 頭のてっぺん */
+ let ty=-9,tz=0;for(let i=0;i<N0;i+=3)if(Math.abs(P[i])<Math.max(.1,X*.16)&&P[i+1]>ty){ty=P[i+1];tz=P[i+2]}if(ty<H*.45){ty=H*.9;tz=0}const K=clamp(Math.min(H*.62,X*.95),.3,1.5),S=[-1,1],y=ty-.06*K;b.o=1;
+ if(hd==1)for(const e of S)spk(b,[e*.2*K,y-.05*K,tz],[e*.52*K,y+.72*K,tz-.12*K],.13*K,c3,7);
+ if(hd==2)for(const e of S)b.cone(e*.32*K,y+.16*K,tz,.2*K,.46*K,c3,0,0,-e*.3,4).cone(e*.32*K,y+.13*K,tz+.07*K,.11*K,.28*K,c4,0,0,-e*.3,4);
+ if(hd==3)for(const e of S){bone(b,[[e*.12*K,y,tz],[e*.26*K,y+.4*K,tz+.1*K],[e*.46*K,y+.62*K,tz+.2*K]],[.04*K,.03*K,.025*K],c4,6);b.sph(e*.46*K,y+.64*K,tz+.2*K,.12*K,c3)}
+ if(hd==4)for(let i=0;i<5;i++)pl(b,[[-.12,0],[.12,0],[.03,.62-Math.abs(i-2)*.1]],i%2?c4:c3,{x:0,y:y-.04*K-Math.max(0,i-2)*.05*K,z:tz+(.24-i*.17)*K,rx:-.25*i+.3,k:K,d:.07});
+ if(hd==5)spk(b,[0,y-.12*K,tz+.12*K],[0,y+.78*K,tz+.52*K],.14*K,c3,7);
+ if(hd==6)for(let i=0;i<5;i++)pl(b,petal(.11,.6),i%2?c4:c3,{x:(i-2)*.1*K,y:y-.02*K,z:tz,rz:-(i-2)*.42,k:K*(1-Math.abs(i-2)*.1),d:.03});
+ if(hd==7)for(const e of S)bone(b,[[e*.16*K,y,tz-.05*K],[e*.52*K,y+.2*K,tz-.18*K],[e*.68*K,y-.12*K,tz],[e*.5*K,y-.32*K,tz+.22*K]],[.14*K,.12*K,.08*K,.03*K],c3,7);
+ if(hd==8)for(let i=0;i<7;i++){const g=(i-3)*.42;spk(b,[Math.sin(g)*.26*K,y-.05*K,tz],[Math.sin(g)*.72*K,y+Math.cos(g)*.66*K,tz-.1*K],.075*K,i%2?c4:c3,5)}
+ if(hd==9)for(const e of S)for(let i=0;i<3;i++)pl(b,petal(.1,.7),i%2?c4:c3,{x:e*.2*K,y:y-.08*K,z:tz-.06*K*i,rz:-e*(.5+i*.38),k:K*(1-i*.12),d:.025});
+ if(hd==10)b.sph(0,y+.16*K,tz,.24*K,c3,1.15,.85,1).sph(0,y+.42*K,tz-.02,.14*K,c4);
+ if(hd==11)for(const e of S)for(let i=0;i<3;i++)pl(b,[[0,-.1],[.42-i*.06,.12],[0,.14]],i%2?c4:c3,{x:e*Math.min(X*.5,.34*K),y:y-(.16+i*.17)*K,z:tz,ry:e<0?PI:0,k:K,d:.04});
+ if(hd==12)for(let i=0;i<6;i++)spk(b,[0,y-.04*K,tz+(.18-i*.09)*K],[((i%3)-1)*.1*K,y+(.5-i*.05)*K,tz-(.05+i*.17)*K],.12*K,i%2?c4:c3,6);
+ if(hd==13)for(let i=0;i<5;i++)b.oct((i-2)*.15*K,y+(.2-Math.abs(i-2)*.05)*K,tz,(.13-Math.abs(i-2)*.02)*K,i%2?c4:c3,2.3,-(i-2)*.28);
+ if(hd==14)for(const e of S)b.sph(e*.3*K,y+.1*K,tz,.2*K,c3).sph(e*.3*K,y+.1*K,tz+.12*K,.11*K,c4,1,1,.6);
+ if(hd==15)for(const e of S)bone(b,[[e*.12*K,y-.03*K,tz],[e*.34*K,y+.32*K,tz-.04*K],[e*.3*K,y+.66*K,tz]],[.075*K,.055*K,.02*K],c3,6),bone(b,[[e*.34*K,y+.32*K,tz-.04*K],[e*.62*K,y+.46*K,tz+.04*K]],[.05*K,.015*K],c4,6);
+ /* 背中・体のまわり */
+ const cy=H*.5,bz=z0*.62,Q=clamp(Math.max(H*.52,X*.8),.4,2);
+ if(bk==1)for(const e of S)pl(b,mir([[0,0],[.5,.62],[1.15,.5],[.98,.12],[.74,.2],[.62,-.12],[.42,.04],[.26,-.2]],e),c3,{x:e*X*.28,y:cy+H*.12,z:bz-.04,k:Q*.95,d:.05});
+ if(bk==2)bone(b,[[0,H*.26,bz*.8],[Q*.35,H*.2,bz-.42*Q],[Q*.85,H*.42,bz-.36*Q],[Q*1.02,H*.74,bz-.1*Q]],[.13*Q,.11*Q,.08*Q,.05*Q],c3,7),b.sph(Q*1.03,H*.78,bz-.08*Q,.17*Q,c4,.8,1.35,.8);
+ if(bk==3)for(let i=0;i<5;i++)spk(b,[0,H*(.86-i*.16),bz*.75],[0,H*(.98-i*.15),bz-(.42-Math.abs(i-1.5)*.05)*Q],.12*Q,i%2?c4:c3,5);
+ if(bk==4){b.cyl(0,H*.56,0,Math.min(X*.52,H*.3),Math.min(X*.46,H*.27),H*.09,c3,0,0,0,12);for(const e of S)pl(b,[[-.1,0],[.1,0],[.2,-.95],[.02,-.82],[-.14,-1]],e>0?c3:c4,{x:e*.12*Q+.1,y:H*.56,z:bz-.05,rz:e*.35,k:Q*.72,d:.05})}
+ if(bk==5)for(const e of S)for(let i=0;i<3;i++)spk(b,[e*X*.5,H*(.66-i*.07),0],[e*(X*.72+.42*Q-i*.1),H*(.9-i*.17),-.05*i],.14*Q,i%2?c4:c3,5);
+ if(bk==6)for(let i=0;i<6;i++){const g=(i-2.5)*.42;pl(b,petal(.17,.95),i%2?c4:c3,{x:Math.sin(g)*.12*Q,y:cy-H*.05,z:bz-.05-i*.01,rz:-g,k:Q*1.02,d:.03})}
+ if(bk==7)for(const e of S)for(let i=0;i<2;i++)pl(b,petal(.2,1.05),i?c4:c3,{x:e*X*.2,y:cy+H*.1,z:bz-.04*i,rz:-e*(1.0+i*.75),k:Q*(1-i*.22),d:.02});
+ if(bk==8)for(let i=0;i<6;i++){const g=i*2.4,r=X*.42;b.oct(Math.sin(g)*r,H*(.32+i*.09),bz*.55+Math.cos(g)*.1,.13*Q,i%2?c4:c3,1.9,-Math.sin(g)*.8)}
+ if(bk==9)for(const e of S)bone(b,[[e*X*.35,H*.38,bz*.5],[e*(X*.6+.3*Q),H*.2,bz*.3],[e*(X*.7+.45*Q),H*.42,.05],[e*(X*.62+.32*Q),H*.6,.12]],[.1*Q,.085*Q,.06*Q,.02*Q],c3,7);
+ if(bk==10){b.sph(0,cy+H*.04,bz*.75-.12*Q,.42*Q,c3,1.05,1.15,.55);for(let i=0;i<5;i++)b.sph(Math.sin(i*1.257)*.25*Q,cy+H*.04+Math.cos(i*1.257)*.27*Q,bz*.75-.3*Q,.09*Q,c4)}
+ if(bk==11)for(let i=0;i<9;i++){const g=i/9*2*PI;pl(b,petal(.13,.5),i%2?c4:c3,{x:Math.sin(g)*X*.4,y:H*.4,z:Math.cos(g)*X*.32,rz:PI-Math.sin(g)*.75,rx:Math.cos(g)*.7,k:Q*.8,d:.03})}
+ if(bk==12){b.box(0,H*.5,bz-.1*Q,.5*Q,.62*Q,.26*Q,c3);b.box(0,H*.5+.2*Q,bz-.25*Q,.36*Q,.16*Q,.08*Q,c4);for(const e of S)b.cyl(e*.16*Q,H*.5+.42*Q,bz-.1*Q,.05*Q,.05*Q,.26*Q,c4,0,0,0,8)}
+ b.o=1}
 const FLT={};/* ふわふわ浮く体 */
 for(const id in SP)if(SP[id].rv&&!MK[id])MK[id]=()=>{};
 for(const id in SP){const s=SP[id],old=MK[id];if(!old)continue;const hm=HM[id],S=hm?{...s,...hm,k:Math.min(3,Math.max(1,s.r/3|0))}:s;s.bz=hm?hm.bb:bodyOf(s);if(has('Sg Sw Lb Un Ug Va Vc Vh Lg',s.bz)||s.bz=='Sd')FLT[id]=1;
- MK[id]=(b,l,r)=>{CLS=s.ds;EH=hsh(id);try{const N=N9[s.bz];if(N)N(b,l,r,S,S.k,hsh(s.g?LN[s.li][0]:id)+(s.g?[0,0,1,6][s.k]:0),(PAL[s.ds]||PAL.k)(stc(S)));else old(b,l,r)}finally{CLS='k'}
+ MK[id]=(b,l,r)=>{CLS=s.ds;EH=hsh(id);try{const N=N9[s.bz];if(N)N(b,l,r,S,S.k,hsh(s.g?LN[s.li][0]:id)+(s.g?[0,0,1,6][s.k]:0),(PAL[s.ds]||PAL.k)(stc(S)));else old(b,l,r)}finally{CLS='k'}if(VRY[id])vary(b,S,VRY[id]);
   const x=new T.Box3,v=V();for(let i=0;i<b.p.length;i+=3)x.expandByPoint(v.set(b.p[i],b.p[i+1],b.p[i+2]));b.bb=x;aura(b,S)}}
 /* 色ちがい：色だけでなく、しま模様と星のオーラがつく */
 const sgeo={};{const g9=monGeo,sg=sgeo;monGeo=function(id,c){if(!c||c===2)return g9(id,c);if(sg[id])return sg[id];SHI=1;let m;try{m=monBuild(id)}finally{SHI=0}const F=g=>{const q=recolor(g,id),C=q.attributes.color,P=q.attributes.position,o=new T.Color,k=SP[id].no%3;for(let i=0;i<C.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),v=k==0?Math.sin(y*11+z*3):k==1?Math.sin(x*9)*Math.sin(y*9)*Math.sin(z*9)*2.4:Math.sin((x+y)*8);if(v>.62){o.setRGB(C.getX(i),C.getY(i),C.getZ(i));o.lerp(_c.set(o.r+o.g+o.b>1.5?'#ffffff':'#ffe08a'),.42);C.setXYZ(i,o.r,o.g,o.b)}}return q};return sg[id]={...m,g:F(m.g),l:m.l?F(m.l):0,r:m.r?F(m.r):0}}}
