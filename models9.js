@@ -208,7 +208,18 @@ function aura(b,s,x0){const d=s.ds,co=s.co||[FAM[s.f][1],EL[s.e][0]],r=pw3(s),t=
  b.o=1}
 const stc=s=>{const c=s.co;if(!s.g||s.bb)return c;const w=x=>x=='#ffffff';return s.k==3&&hsh(LN[s.li][0])%3==0&&!w(c[0])&&!w(c[1])?[mixc(c[1],c[0],.15),c[0]]:s.k==2?[mixc(c[0],w(c[0])?'#c8d0e8':'#1a1030',.12),c[1]]:s.k==1?[mixc(c[0],'#ffffff',.14),c[1]]:c};
 /* 手づくりの子のうち、主役級は新しい体に：体 形 色 */
-const HM={};`xs_neji Rm gear d4dce8 8f9cb4
+const HM={};`xs_tetsu Kt shield d6dde8 6f7f9c
+xs_yami Um moon e6eaf6 5a5f9c
+xs_arashi b4 bolt e2e9f4 4fa0c0
+xs_mine Dg snow eef3fb 7f9cd8
+xs_hoshik Kd crown f0f4fc 6a78b8
+xg_kame Kj coin f6c23a 8a6a2a
+xg_ou Fs crown ffd650 c84a6a
+xg_rai Bl bolt ffcf30 f07a2a
+xg_ten Br sun ffc92a ff6a3a
+xg_hoshi Vs star ffe06a 8a5ad0
+xw_gen Ks halo fbf9f2 ffd98a
+xs_neji Rm gear d4dce8 8f9cb4
 xs_uo a8 pearl dfe8f2 9fc0d8
 xs_kabu b2 shield e4e8f0 7f8ca8
 xs_kitsu a7 moon eef2fa a8b4d8
