@@ -386,13 +386,13 @@ function monS(m){const s=spOf(m),w=sheet(NM(m),boxS),st=stat(m),on=sv.party.incl
 function evolve(m,alt){const old=NM(m),E=SP[m.sp].evo,to=alt||E[0],s=SP[to];if(!alt)sv.it.star-=E[2]||0;m.sp=to;for(const t of[s.t,s.t2])if(t&&!m.tr[t]){const k=Object.keys(m.tr);if(k.length>3)delete m.tr[k.filter(q=>q!=s.t&&q!=s.t2).sort((a,b)=>m.tr[a]-m.tr[b])[0]];m.tr[t]=Math.max(9,Math.round(m.lv*.8))}m.fo=s.t;m.fl=(m.fl||0)+2;m.hr=1;m.mr=1;const first=!sv.got[to];sv.got[to]=sv.seen[to]=1;if(m.c)sv.col[to]=1;let out='';while(used()>4&&sv.party.length>1){const i=sv.party.findLastIndex(q=>q!=m.id);out='\n大きくなったので、編成を見なおしてね。';sv.party.splice(i,1)}cn('evo');save();sfx('win');dlg('しんかした！',`${old}は\n${s.n}に しんかした！${first?'\nはじめての姿！':''}\n${lab(s.r)}・${SIZE[s.z]}サイズ${out}`,[...(evoBk&&evoL().length?[['つぎの子も',evoS]]:[]),['すごい！',()=>{const b=evoBk;evoBk=0;b&&!evoL().length?b():monS(m)},'co']],pic(to,C_(m)))}
 /* ===== はいごう所：①親をえらぶ → ②生まれる子をえらぶ → ③確認。どこからでも1つ前にもどれる ===== */
 let useX=0,pa=[],keepT=[],kid=0,stay=0,brN=60,brS=1,brY=0;
-const NBR=[0,0,0,0,0,0,15,28,34,40,46,52,58,64],brLv=(k,A)=>k.t=='親と同じ'?10:Math.max(10,SP[k.id].r>=D3?70:NBR[SP[k.id].r]),brOK=(k,A)=>Math.min(A[0].lv,A[1].lv)>=brLv(k,A);
+const brLv=()=>10,brOK=(k,A)=>Math.min(A[0].lv,A[1].lv)>=brLv(k,A);
 function brGo(n){const sh=$('sheet');if(brS==1)brY=sh.scrollTop;brS=n;sh.scrollTop=0;breedS();if(n==1)queueMicrotask(()=>sh.scrollTop=brY)}
 function brOut(){pa=[];brS=1;brY=0;kid=0;keepT=[];stay=0;useX=0;bk()}
 function brRe(){pa=[];kid=0;keepT=[];brY=0;brGo(1)}
 function breedS(){pa=pa.filter(i=>byId(i));if(pa.length<2)brS=1;const A=pa.map(byId),st=brS;
  const w=sheet('はいごう所',st==1?brOut:()=>brGo(st-1)),bb=$('back');bb.textContent=st==1?'出る':'ひとつもどる';
- w.append(hp('Lv10以上の2体をえらぶ。種族・ランク・色・とくぎ・得意な能力が子どもに引きつがれる。Sランクより上の子は、親のLvが高くないと生まれない。'+(sv.box.some(m=>m.lk)?'♥お気に入りの子は、親をのこす配合の時だけ選べる。':'')));
+ w.append(hp('Lv10以上の2体をえらぶ。種族・ランク・色・とくぎ・得意な能力が子どもに引きつがれる。'+(sv.box.some(m=>m.lk)?'♥お気に入りの子は、親をのこす配合の時だけ選べる。':'')));
  const hd=w.querySelector('.hd'),ft=w.querySelector('.ftr');
  if(st>1){const o=B1('✕ 出る','',brOut,'no');o.id='brout';o.setAttribute('aria-label','はいごう所を出る');hd.insertBefore(o,hd.children[1])}
  {const p=h('ol','stp');['親','生まれる子','確認'].forEach((n,i)=>{const e=h('li',i+1==st?'on':i+1<st?'dn':'',`${i+1<st?'✓':i+1} ${n}`);p.append(e)});w.append(p)}
