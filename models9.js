@@ -208,7 +208,21 @@ function aura(b,s,x0){const d=s.ds,co=s.co||[FAM[s.f][1],EL[s.e][0]],r=pw3(s),t=
  b.o=1}
 const stc=s=>{const c=s.co;if(!s.g||s.bb)return c;const w=x=>x=='#ffffff';return s.k==3&&hsh(LN[s.li][0])%3==0&&!w(c[0])&&!w(c[1])?[mixc(c[1],c[0],.15),c[0]]:s.k==2?[mixc(c[0],w(c[0])?'#c8d0e8':'#1a1030',.12),c[1]]:s.k==1?[mixc(c[0],'#ffffff',.14),c[1]]:c};
 /* 手づくりの子のうち、主役級は新しい体に：体 形 色 */
-const HM={};`ap_ban Kd star ffd84a 7a3fd0
+const HM={};`xc_nade a7 heart f4d8c0 ff8fb0
+xc_name c0 badge fff0b0 5a8ae0
+xc_kobu Q3 carrot ff8a4a 5ab05a
+xc_yoru Br moon 3a3a7a ffe07a
+xc_ame L3 umbrella 4a8ad0 d84a4a
+xc_hako a3 drawer b07a3a 7ad0c0
+xc_hon d5 book d8c8f0 7a4a2a
+xc_kagi a2 key a8b4c8 f0b82a
+xc_waza Fm fist f0c030 3a3a4a
+xc_enmu L4 heart ffd0e0 ff5a7a
+xc_ishi b1 scroll 9a8a70 c0f0d0
+xc_kage Bl crown f0a830 3a2a5a
+xc_oku d3 planet 6a7ae0 ffd88a
+xc_saigo Dg scarf 4a2a6a f0e0c0
+ap_ban Kd star ffd84a 7a3fd0
 ap_yoru Um moon 3a2f6a ff7ab0
 ap_umi Dg wave 2f7fd0 a8f0e0
 ap_ki a4 leaf 5a9a4a ffd87a
@@ -517,7 +531,7 @@ rcol=(s,c,v)=>{if(!v||!c||RCW.test(s.n)&&v!=3)return c;const f=(x,g)=>{const q={
 /* 美しい・神秘の子は淡い色が多いので、3体に2体は、宝石のような濃い色にする（白・雪・銀などの名前の子はそのまま） */
 const jewel=(s,p)=>{if(s.ds!='b'&&s.ds!='s'||s.ph||s.rv||/白|雪|氷|銀|霜|真珠|光/.test(s.n))return p;const v=hsh('jw'+s.id)%3;if(!v)return p;const f=(c,l,u)=>{const q={h:0,s:0,l:0},C=new T.Color(c);C.getHSL(q);if(q.s<.06)q.h=(s.no*.618)%1;return'#'+C.setHSL(q.h,clamp(Math.max(q.s*1.25,u),0,.9),q.l*.25+l).getHexString()};return v==1?[f(p[0],.36,.5),f(p[1],.52,.55),p[2]]:[f(p[0],.17,.5),f(p[1],.5,.65),p[2]]};
 const FLT={};/* ふわふわ浮く体 */
-for(const id in SP)if((SP[id].rv||SP[id].xo=='xq')&&!MK[id])MK[id]=()=>{};
+for(const id in SP)if((SP[id].rv||SP[id].xo=='xq'||SP[id].xo=='xc')&&!MK[id])MK[id]=()=>{};
 /* ===== 14.x で増えた体：新しい系統（1381番から先）だけが使う。前からいる子の姿は変わらない ===== */
 Object.assign(N9,{
 /* 五重の塔が立ち上がった者 */
