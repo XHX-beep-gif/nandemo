@@ -42,3 +42,7 @@ xc_kage|つよがりの獅子王ヤセガマン|beast|雷|3|11|crown|f0a830,3a2a
 xc_oku|大きすぎる友だちデッカイナ|cosmo|霊|4|12|planet|6a7ae0,ffd88a|超ギガの子たちの足あとを追いかけてきた、いちばん大きな迷子|助|ならんで歩く足音|cho|20|超ギガサイズを20体たおす
 xc_saigo|四代めの約束チチノチ|dragon|闇|3|13|scarf|4a2a6a,f0e0c0|四体ぶんの記憶をもつ竜。会ったことのない祖父母の話を、よく、してくれる|攻|血がおぼえた技|q4|5|4体配合で5回生み出す
 `.trim().split('\n').forEach((l,i)=>{const[id,n,f,e,z,r,mo,co,d,ro,sk,ck,cn,ct]=l.split('|'),T0=TR[ELT[e]][1],t='XC'+i;TR[t]=[TR[ELT[e]][0],T0.slice(0,4).concat({...T0[4],n:sk,p:(T0[4].p||1.7)*1.08})];SP[id]={id,n,f,e,z:+z,r:+r,t,t2:['heal','buff','ram','hex','guard'][i%5],d:d+'。',ro,st:3,no:9165+i,w:[],xo:'xc',pt:'条件を満たすと、会いにくる',cq:[ck,+cn,ct],b:'b',mo,co:co.split(',').map(c=>'#'+c),k:3}});
+/* まちがえて呼ばれた男：どこの草原でも、まれに、ばったり会う */
+{const T0=TR.fist[1];TR.XC14=['ひとちがい',T0.slice(0,4).concat({...T0[4],n:'呼ばれてないけど',p:(T0[4].p||1.7)*1.08})];SP.shun={id:'shun',n:'まちがえて呼ばれた男シュン',f:'human',e:'無',z:1,r:3,t:'XC14',t2:'buff',d:'だれかの打ちまちがいで、呼ばれてしまった男。帰ろうとしたけど、みんなが優しかったので、そのまま居すわっている。',ro:'助',ds:'h',st:3,no:9179,w:[],xo:'sy',pt:'野原で、まれに、ばったり会う',b:'p',bb:'p',mo:'badge',co:['#4a7ac8','#ffcf33'],k:1}}
+/* 頂点と、会いにくる子の、見た目の分類 */
+'ap_ban c,ap_yoru b,ap_umi s,ap_ki b,ap_kikai c,ap_hoshi s,ap_ken c,ap_tori b,xc_nade k,xc_name h,xc_kobu k,xc_yoru c,xc_ame b,xc_hako h,xc_hon s,xc_kagi u,xc_waza c,xc_enmu b,xc_ishi s,xc_kage c,xc_oku s,xc_saigo w'.split(',').forEach(x=>{const[i,d]=x.split(' ');SP[i].ds=d});
