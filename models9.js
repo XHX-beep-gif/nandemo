@@ -533,6 +533,7 @@ rcol=(s,c,v)=>{if(!v||!c||RCW.test(s.n)&&v!=3)return c;const f=(x,g)=>{const q={
 const jewel=(s,p)=>{if(s.ds!='b'&&s.ds!='s'||s.ph||s.rv||/白|雪|氷|銀|霜|真珠|光/.test(s.n))return p;const v=hsh('jw'+s.id)%3;if(!v)return p;const f=(c,l,u)=>{const q={h:0,s:0,l:0},C=new T.Color(c);C.getHSL(q);if(q.s<.06)q.h=(s.no*.618)%1;return'#'+C.setHSL(q.h,clamp(Math.max(q.s*1.25,u),0,.9),q.l*.25+l).getHexString()};return v==1?[f(p[0],.36,.5),f(p[1],.52,.55),p[2]]:[f(p[0],.17,.5),f(p[1],.5,.65),p[2]]};
 const FLT={};/* ふわふわ浮く体 */
 MK.shun=(b,l,r)=>{BD.p(b,l,r,SP.shun,1,3);b.o=1;for(let i=0;i<8;i++){const a=2.5-i*.62;b.sph(.62+Math.cos(a)*.15,2.16+Math.sin(a)*.15,.1,.05,'#ff5d4a')}b.sph(.62,1.93,.1,.05,'#ff5d4a');b.sph(.62,1.8,.1,.055,'#ff5d4a')};
+for(const id in SP){const s=SP[id];if(s.no>9179&&s.no<9300&&s.bz){HM[id]={bb:s.bz,mo:s.mo,b:'j',co:s.co,k:0};MK[id]=()=>{}}}
 for(const id in SP)if((SP[id].rv||SP[id].xo=='xq'||SP[id].xo=='xc')&&!MK[id])MK[id]=()=>{};
 /* ===== 14.x で増えた体：新しい系統（1381番から先）だけが使う。前からいる子の姿は変わらない ===== */
 Object.assign(N9,{
