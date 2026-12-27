@@ -11,7 +11,7 @@ for(const k in SP)SP[k].w=[];
 W.forEach((w,i)=>{const[f,e]=HOME[i],F=f.split(' ');for(const k of w.ex)SP[k].w.push(i);for(const k in SP){const s=SP[k];if(s.r>=w.r[0]&&s.r<=w.r[1]&&s.r<10&&(F.includes(s.f)||e.includes(s.e)&&s.no%2)&&!s.w.includes(i)&&(s.z<4||i>5)&&(s.z<3||i>1)){s.w.push(i);w.ex.push(k)}}});
 /* さいごの姿のうち、災害の系統の4段階目は配合だけで生まれる */
 for(const L of LN)if(SP[L[3]].r>=D3){SP[L[2]].evo=0;SP[L[3]].from=0;SP[L[3]].only=1}
-const HOWS=s=>{if(s.rv)return['ms'];if(s.cs)return['cas'];if(s.xo)return[{xe:'egg',xg:'gacha',xb:'breed',xm:'omi',xq:'quad',xc:'come',sy:'meet'}[s.xo],...(s.from?['evo']:[])];if(s.sn)return s.sft?['kage','breed']:['breed'];if(s.xp)return['scout','breed'];if(s.ph)return s.ev?['ev','breed']:['ph'];const o=[];if(s.w.length||s.vw!==undefined)o.push('scout');if(s.sdk)o.push('side');if(s.r>6&&s.r<10&&s.z<4)o.push('ura');if(s.r<=6)o.push('egg');if(RECC[s.id])o.push('breed');if(s.from)o.push('evo');if(s.r>=D3&&!s.only)o.push('hz');if(s.r==17)o.push('quad');if(s.r<10&&s.r>1)o.push('gacha');return o},HOWN={scout:'スカウト',ura:'裏世界',egg:'タマゴ',breed:'配合',evo:'しんか',hz:'災害討伐',gacha:'ガチャ',ph:'幻',ev:'季節イベント',cas:'カジノの景品',kage:'影をよびおこす',omi:'お見合い配合',quad:'4体配合',come:'会いにくる',meet:'ばったり会う'};
+const HOWS=s=>{if(s.rv)return['ms'];if(s.cs)return['cas'];if(s.xo)return[{xe:'egg',xg:'gacha',xb:'breed',xm:'omi',xq:'quad',xc:'come',xk:'kyk',sy:'meet'}[s.xo],...(s.from?['evo']:[])];if(s.sn)return s.sft?['kage','breed']:['breed'];if(s.xp)return['scout','breed'];if(s.ph)return s.ev?['ev','breed']:['ph'];const o=[];if(s.w.length||s.vw!==undefined)o.push('scout');if(s.sdk)o.push('side');if(s.r>6&&s.r<10&&s.z<4)o.push('ura');if(s.r<=6&&s.r>=0)o.push('egg');if(RECC[s.id])o.push('breed');if(s.from)o.push('evo');if(s.r>=D3&&!s.only)o.push('hz');if(s.r==17)o.push('quad');if(s.r<10&&s.r>1)o.push('gacha');return o},HOWN={scout:'スカウト',ura:'裏世界',egg:'タマゴ',breed:'配合',evo:'しんか',hz:'災害討伐',gacha:'ガチャ',ph:'幻',ev:'季節イベント',cas:'カジノの景品',kage:'影をよびおこす',omi:'お見合い配合',quad:'4体配合',come:'会いにくる',meet:'ばったり会う',kyk:'黒曜・星のカギ'};
 const UNL=[
 ['陸ライド解放！','Mサイズ以上の、走れる仲間に乗れるようになった。「のる」を押してみよう。'],
 ['闘技場ルール戦 解放！','ランク・サイズ・属性に制限がある、ルール戦に出られるようになった。'],
@@ -20,11 +20,11 @@ const UNL=[
 ['飛行ライド解放！','つばさのある仲間に乗ると、山も海もこえられる。山のむこうの谷へ行こう。'],
 ['底なし穴 解放！','闘技場から、底なし穴に入れるようになった。'],
 ['超ギガ 出現！','これからの世界には、超ギガサイズが歩いている。警告が出たら覚悟を決めて！'],
-['災害討伐 解放！','闘技場で、特別ランクの相手にいどめるようになった。'],
-['伝説のうわさ','フィールドに、ごくまれに特別ランクが現れるようになった。'],
+['虹のカギ 解放！','カギ作りで「虹」まで作れるようになった。奥には、X〜Ωランクのぬしがいる。'],
+['果てのうわさ','物語の終わりの先に、ふつうのランクの外にいる「災害級」がいるらしい。'],
 ['しんかのほし 3倍','これから、ボスのごほうびの「しんかのほし」がふえる。'],
 ['最後の世界へ','創世のゆりかごへの道が開いた。'],
-['クリア後の世界 解放！','裏世界、マスターリーグ、隠しダンジョン「裏返しの迷宮」に行けるようになった！']];
+['クリア後の世界 解放！','裏世界、マスターリーグ、隠しダンジョン「裏返しの迷宮」に行けるようになった！ 災害級（嵐〜極光）も、災害討伐と、黒曜・星のカギの奥に あらわれる。']];
 /* 章のタイトルと、街の困りごと */
 const CHP=[['第1章','暴れだした平原','赤いリングのかけら'],['第2章','やまない嵐','止まった歯車'],['第3章','とけない季節','こおった鈴'],['第4章','同じ顔の街','割れたバッジ'],['第5章','海の底のやくそく','ふるい写真'],['第6章','オーダー本社','白いカード'],['第7章','黒くぬられた予言','やぶれたページ'],['第8章','嵐の目ざめ','大きなうろこ'],['第9章','天変の王国','クリスタルの粉'],['第10章','星が砕ける夜','ながれ星のかけら'],['第11章','鋼の軍団','命令チップ'],['最終章','いちばん最初のおはよう','ひかりの芽']];
 const DNG=['ツノの洞くつ','ガラクタ坑道','シュガー氷穴','地下電脳路','さんごの回廊','白の研究所','ページの迷宮','骨の谷','クリスタル地下宮','星くず回廊','第零工場','はじまりの間'];

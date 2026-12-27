@@ -534,8 +534,18 @@ const jewel=(s,p)=>{if(s.ds!='b'&&s.ds!='s'||s.ph||s.rv||/白|雪|氷|銀|霜|�
 const FLT={};/* ふわふわ浮く体 */
 MK.shun=(b,l,r)=>{BD.p(b,l,r,SP.shun,1,3);b.o=1;for(let i=0;i<8;i++){const a=2.5-i*.62;b.sph(.62+Math.cos(a)*.15,2.16+Math.sin(a)*.15,.1,.05,'#ff5d4a')}b.sph(.62,1.93,.1,.05,'#ff5d4a');b.sph(.62,1.8,.1,.055,'#ff5d4a')};
 for(const id in SP){const s=SP[id];if(s.no>9179&&s.no<9300&&s.bz){HM[id]={bb:s.bz,mo:s.mo,b:'j',co:s.co,k:0};MK[id]=()=>{}}}
-for(const id in SP)if((SP[id].rv||SP[id].xo=='xq'||SP[id].xo=='xc')&&!MK[id])MK[id]=()=>{};
+for(const id in SP)if((SP[id].rv||SP[id].xo=='xq'||SP[id].xo=='xk'||SP[id].xo=='xc')&&!MK[id])MK[id]=()=>{};
 /* ===== 14.x で増えた体：新しい系統（1381番から先）だけが使う。前からいる子の姿は変わらない ===== */
+/* 18.5 「卵」ランクの体：からをかぶった、まだ小さな子 */
+Object.assign(N9,{eg(b,l,r,s,k,h,c){const v=s.eg||0,m=s.co[0],a=s.co[1],d=mixc(m,'#3a2a2a',.35),D='#2a2030',eye=(x,y,z,q=.055)=>{for(const e of[-1,1])b.sph(e*x,y,z,q,D,.9,1.25,.6).sph(e*x+.015,y+.03,z+.03,q*.34,'#ffffff')},ch=(x,y,z)=>{for(const e of[-1,1])b.sph(e*x,y,z,.05,'#ff9a9a',1.2,.7,.4)};
+ for(const e of[-1,1])b.sph(e*.2,.07,.08,.13,v==4?d:a,1,.6,1.25);b.sph(0,.6,0,.5,m,1,1.2,.95);
+ if(v==0){for(const e of[-1,1])b.cone(e*.24,1.18,0,.13,.34,a,0,0,-e*.25).cone(e*.24,1.16,.05,.07,.2,'#ffc8b8',0,0,-e*.25);for(const e of[-1,1])b.box(e*.17,.66,.45,.13,.025,.03,D,0,e*.3,e*.12);ch(.28,.55,.4);b.cap(0,.35,-.5,.07,.4,a,.9)}
+ if(v==1){for(let i=0;i<7;i++)b.box(-.33+i*.11,.86+(i%2)*.09,.4-Math.abs(i-3)*.045,.13,.035,.05,a,0,-(i-3)*.24,(i%2?-1:1)*.7);b.o=0;b.oct(0,1.32,0,.09,'#fff27a',1.8);b.o=1;eye(.16,.62,.44);b.cone(0,.52,.52,.06,.14,'#e8803a',PI/2);for(const e of[-1,1])b.sph(e*.5,.55,-.02,.17,a,.35,1,.8)}
+ if(v==2){b.cone(0,1.28,0,.24,.42,m,0,0,0,14);b.sph(-.17,.88,.36,.09,'#ffffff',1,1.4,.5);eye(.18,.56,.44,.07);ch(.3,.44,.38);b.sph(0,.42,.46,.05,'#ff8fa8',1.2,.7,.5);for(let i=0;i<3;i++)b.sph(.52+i*.05,.95-i*.3,.1,.07-i*.012,a,1,1.35,1);pl(b,[[-.2,0],[.2,0],[.12,.32],[0,.18],[-.12,.32]],a,{x:0,y:.35,z:-.55,rx:-1,d:.05})}
+ if(v==3){for(let i=0;i<20;i++){const t=i*2.4,y=.72+(i%5)*.11,R=Math.sqrt(Math.max(.01,.27-(y-.6)*(y-.6)*.7));b.ico(Math.sin(t)*R*.95,y,Math.cos(t)*R*.85,.13,i%3?a:mixc(a,'#d8f09a',.4))}eye(.16,.5,.46);b.sph(0,.4,.48,.03,D,1.6,.6,.5);b.cyl(.12,1.3,0,.018,.022,.24,'#5a8a3a');for(let i=0;i<5;i++){const t=i/5*2*PI;b.sph(.12+Math.cos(t)*.08,1.44,Math.sin(t)*.08,.055,'#fff4f8',1,.6,1)}b.sph(.12,1.46,0,.04,'#ffcf33')}
+ if(v==4){b.cyl(0,.6,0,.515,.515,.1,a,0,0,0,24);for(let i=0;i<8;i++){const t=i/8*2*PI;b.sph(Math.sin(t)*.51,.6,Math.cos(t)*.49,.035,d)}for(const e of[-1,1])b.cyl(e*.17,.8,.4,.1,.1,.06,'#ffffff',PI/2-.2).cyl(e*.17,.8,.44,.045,.045,.05,D,PI/2-.2);b.cyl(0,.75,-.55,.035,.035,.22,d,PI/2);for(const e of[-1,1])b.tor(e*.13,.75,-.68,.11,.035,a,0,0,0);b.cyl(0,1.24,0,.05,.09,.16,a)}
+ if(v==5){b.o=0;for(let i=0;i<11;i++){const t=i*2.4+.4,y=.3+(i*.37%1)*.75,R=.5*Math.sqrt(Math.max(.05,1-Math.pow((y-.6)/.6,2)));b.oct(Math.sin(t)*R,y,Math.cos(t)*R*.95,i%3?.035:.06,a,1.1)}b.o=1;b.cone(.06,1.32,0,.2,.46,'#3a3a78',0,0,-.25,14);b.sph(.17,1.54,0,.07,a);eye(.16,.64,.44,.075);b.sph(0,.48,.48,.045,'#ff9ab0',1.1,1,.5)}
+ return[1.15,0,.2]}});
 Object.assign(N9,{
 /* 五重の塔が立ち上がった者 */
 a0(b,l,r,s,k,h,c){const m=c[0],a=c[1],d=mixc(m,DK,.5),n=4+(k>1?1:0);for(const e of[-1,1]){b.cyl(e*.34,.22,.05,.2,.16,.44,d,0,0,0,8);ball(b,e*.36,.06,.16,.2,a,1,.6,1.3,8)}for(let i=0;i<n;i++){const w=.98-i*.13,y=.55+i*.42;b.box(0,y+.12,0,w,.26,w*.8,mixc(m,'#ffffff',.25));b.cyl(0,y+.34,0,w*1.02,w*.42,.2,a,0,PI/4,0,4);for(const e of[-1,1])for(const q of[-1,1])spk(b,[e*w*.7,y+.27,q*w*.7],[e*w*.92,y+.46,q*w*.9],.05,a,4)}const T_=.55+n*.42;lim(b,[0,T_-.1,0],[0,T_+.6,0],.05,.03,'#ffd23a');for(let i=0;i<4;i++)b.cyl(0,T_+.1+i*.11,0,.12-i*.02,.12-i*.02,.04,'#ffd23a',0,0,0,10);eyeC(b,CLS,1.1,.42,.17,.08,'#1d1630',0,h);for(const e of[-1,1])bone(b,[[e*.4,1.02,0],[e*.86,.92,.18],[e*.9,.6,.4]],[.1,.1,.08],d,7),ball(b,e*.9,.56,.44,.13,m);mot(b,s,.92,.82,.56,.44);return[T_+.55,0,.2]},

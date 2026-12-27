@@ -8,7 +8,7 @@ for(const[f,l]of[['food','purupurin toaston icecrin cakecastle omurice burgerman
 /* ランク：F→…→SSS→Z→ZZ→X→XX→Ω、その外に特別ランク */
 RANK.splice(9,2,'Z','ZZ','X','XX','Ω');RKC.splice(9,2,'#111827','#3a2f9a','#1f9fd8','#0f6fb0','#e0301f');RKD.splice(9,2,'','','','','');
 const D3=14;for(const k in SP){const s=SP[k];if(s.r>10)s.r+=3;else if(s.r==10)s.r=11}
-const lab=r=>r<D3?RANK[r]+'ランク':RANK[r]+'級',pw3=s=>s.r<D3?s.r:[11,12,14,16][s.r-D3];
+const lab=r=>r<D3?RANK[r]+'ランク':RANK[r]+'級',pw3=s=>s.r<D3?s.r:[11,12,14,16,17][s.r-D3];
 /* 呪文・とくぎ（5段階） */
 TR.ice=mkT('こおり',[['アイスチップ','m',1.3,3,0,'氷'],['こなゆきダンス','m',.78,7,1,'氷'],['カチコチの手','m',1.75,9,0,'氷',{st:['stun',.3]}],['吹雪のパレード','m',1.15,14,1,'氷'],['絶対零度','m',1.72,26,1,'氷',{db:['spd',.7]}]]);
 TR.terra=mkT('つち',[['どろだんご','m',1.3,3,0,'土'],['砂あらし','m',.74,7,1,'土',{db:['atk',.85]}],['アースジャベリン','m',2,9,0,'土'],['大地のうねり','m',1.17,14,1,'土'],['大陸ちゃぶ台がえし','m',1.78,27,1,'土']]);
