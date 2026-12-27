@@ -812,11 +812,11 @@ function claimAll(){const go=()=>{const x=[],G0=sv.gold,M0=sv.md;let n=0;QS.forE
 let ntA=0;const dayN=()=>{dayRoll();return sv.dl.q.filter(i=>!sv.dl.c[i]&&dv(sv.dl,DQ[i])>=DQ[i][2]).length+WQ.filter((q,i)=>!sv.wk.c[i]&&dv(sv.wk,q)>=q[2]).length};
 /* なかまの画面を、上のタブでまとめる */
 const dfN=()=>Object.keys(DF).filter(k=>k!='q'&&DF[k]!=='').length;
-const TBG={dex:()=>[['dex','📖','図鑑',()=>dexS(),rwN()],['rcp','🧬','配合',recS],['mat','🪨','素材',()=>matS()],['rank','🏆','ランク',rankS],['ttl','👑','称号',()=>ttlS()],['alb','📔','アルバム',()=>albS()]],qs:()=>[['quest','📜','クエスト',questS,QS.filter((q,i)=>!sv.qd[i]&&qv(q)>=q[3]).length],['day','📅','デイリー',dayS,dayN()],sv.ch>0&&['ev','🎪','期間限定',evS,lqNew()+(sv.lqm||[]).length],cmOn()&&['cmp','🎁','応援',cmpS,cmNew()],['rep','🏘','依頼',()=>repS(),rqC()]].filter(Boolean)};
-function tabs(w,k,c){const L=TBG[k](),t=h('div','tbs');t.style.gridTemplateColumns=`repeat(${L.length},minmax(0,1fr))`;t.setAttribute('role','tablist');for(const[id,ic,n,f,bd]of L){const b=B1(n,'',()=>id!=c&&f(),id==c?'co':'');b.prepend(h('i','',ic));b.id='tb-'+id;b.setAttribute('role','tab');b.setAttribute('aria-selected',id==c);if(bd)b.append(h('em','',String(bd)));t.append(b)}w.querySelector('.hd').append(t)}
+const TBG={dex:()=>[['dex','📖','図鑑',()=>dexS(),rwN()],['rcp','🧬','配合',recS],['mat','🪨','素材',()=>matS()],['rank','🏆','ランク',rankS],['ttl','👑','称号',()=>ttlS()],['alb','📔','アルバム',()=>albS()],['shf','🗄','棚',()=>shfS(),shfA()]],qs:()=>[['quest','📜','クエスト',questS,QS.filter((q,i)=>!sv.qd[i]&&qv(q)>=q[3]).length],['day','📅','デイリー',dayS,dayN()],sv.ch>0&&['ev','🎪','期間限定',evS,lqNew()+(sv.lqm||[]).length],cmOn()&&['cmp','🎁','応援',cmpS,cmNew()],['rep','🏘','依頼',()=>repS(),rqC()]].filter(Boolean)};
+function tabs(w,k,c){const L=TBG[k](),t=h('div','tbs');t.style.gridTemplateColumns=`repeat(${L.length>6?4:L.length},minmax(0,1fr))`;t.setAttribute('role','tablist');for(const[id,ic,n,f,bd]of L){const b=B1(n,'',()=>id!=c&&f(),id==c?'co':'');b.prepend(h('i','',ic));b.id='tb-'+id;b.setAttribute('role','tab');b.setAttribute('aria-selected',id==c);if(bd)b.append(h('em','',String(bd)));t.append(b)}w.querySelector('.hd').append(t)}
 const qB=()=>bk==mainMenu?mainMenu:()=>bk();
 function rankS(){const w=sheet('ランク表',mainMenu);tabs(w,'dex','rank');const row=r=>{const n=ALL.filter(i=>SP[i].r==r),b=h('div','box'),e=h('span','tag',lab(r));e.style.cssText=`background:${RKC[r]};font-size:17px`;b.style.cssText='padding:9px 12px';b.append(e,h('b','',`${n.filter(i=>sv.got[i]).length}/${n.length}種`));if(RKD[r])b.append(h('p','',RKD[r]));return b};w.append(hp('強さの順は 卵→F→E→D→C→B→A→S→SS→SSS→Z→ZZ→X→XX→Ω。上に行くほど、進化や特別な配合が必要になる。'));w.append(h('h3','','特別ランク'),hp('ふつうのランクの外にいる存在。物語をクリアしたあと、黒曜・星のカギ、災害警報、災害討伐、特別な配合で出会える。上のランクほど、道がしぼられる。極光は、いちばん上。'));for(let r=RANK.length-1;r>=D3;r--)w.append(row(r));w.append(h('h3','','通常ランク'));for(let r=D3-1;r>=-1;r--)w.append(row(r))}
-const qv=q=>({dex:()=>Object.keys(sv.got).length,col:()=>Object.keys(sv.col).length,streak:()=>sv.streak,cp:()=>sv.cp,hole:()=>sv.hole,evo:()=>sv.cn.evo||0,aya:()=>ALL.filter(i=>SP[i].f=='aya'&&sv.got[i]).length,exam:()=>sv.exam||0,hlv:()=>sv.hl,rcn:()=>Object.keys(sv.bd_||{}).length,lgd:()=>Object.keys(sv.lgd||{}).length,bondm:()=>Math.max(0,...sv.box.map(m=>m.bd||0)),mats:()=>Object.keys(sv.md_||{}).length,eqs:()=>Object.keys(sv.eqd).length,hz:()=>Object.values(sv.hz).reduce((a,b)=>a+b,0)})[q[2]]?.()??(sv.cn[q[2]]||0);
+const qv=q=>({shfF:()=>shfF(),dex:()=>Object.keys(sv.got).length,col:()=>Object.keys(sv.col).length,streak:()=>sv.streak,cp:()=>sv.cp,hole:()=>sv.hole,evo:()=>sv.cn.evo||0,aya:()=>ALL.filter(i=>SP[i].f=='aya'&&sv.got[i]).length,exam:()=>sv.exam||0,hlv:()=>sv.hl,rcn:()=>Object.keys(sv.bd_||{}).length,lgd:()=>Object.keys(sv.lgd||{}).length,bondm:()=>Math.max(0,...sv.box.map(m=>m.bd||0)),mats:()=>Object.keys(sv.md_||{}).length,eqs:()=>Object.keys(sv.eqd).length,hz:()=>Object.values(sv.hz).reduce((a,b)=>a+b,0)})[q[2]]?.()??(sv.cn[q[2]]||0);
 /* クエスト5件ごとのランク確定チケット */
 const qRT=n=>eRT(Math.min(8,3+Math.floor(n/10)));
 let qdO=0;const qRep=(q,i)=>{const k=q[5].slice(0,-1),n=+q[5].slice(-1);sv.qd[i]=1;sv.gold+=q[4];sv.md+=5;coin(20);if(k=='geq')giveGear(n);else if(k=='gmt')nkNew(n);else if(k=='egg')sv.eggs.push(n==3?newEgg(sv.w,3,5):newEgg(sv.w,n));else if(k=='seed')for(let i=0;i<n;i++)giveSeed(1);else giveIt(k=='exp'?'exp1':k,n);const n_=Object.keys(sv.qd).length;const bk_=n_%3==0?bkGive(bkRnd(Math.random,.3)):'';return[n_%5==0?giveRT(qRT(n_)):'',bk_].filter(Boolean).join('、')};
@@ -2517,6 +2517,87 @@ function ybS(){const w=sheet('夢のボスめぐり',arenaS),o=ybI(),[a,c]=ybN()
  W.forEach((x,i)=>{const id=ybB(i),s=SP[id],b=h('button','box ybr'),v=lazy(id,0),t=h('div'),q={lv:ybLv(i)+i,t:[[ybB(11)]]},[ht,hc]=psHd(q),sp=h('span','pshd',ht),p=h('p','',`Lv${ybLv(i)}　`);sp.style.background=hc;p.append(sp);t.append(h('small','',`${CHP[i][0]} ${x.n}${o.w[i]?`　✓ ${o.w[i]}勝`:''}${o.g[i]?'　きょう ✓':''}`),h('b','',s.n),p,h('p','ybc'+(o.c[i]?' ok':''),`${o.c[i]?'★ 達成！':'☆ 条件：'}${YBC[i][0]}`),h('small','',o.c[i]?'':`→ ${YBC[i][2]}`));b.append(v,t);b.id='yb'+i;b.onclick=()=>{sfx('tap');ask(`${s.n}に いどむ？`,[],()=>ybGo(i),{ok:'いどむ！',p:`Lv${ybLv(i)}（${ht}）\n${o.c[i]?'条件は、もう達成しているよ。':`条件：${YBC[i][0]}\n守って勝つと「${YBC[i][2]}」`}`})};w.append(b)})}
 function ybGo(i){if(stNo())return;if(!party().length){toast('スタメンを えらんでね');return}healAll();const id=ybB(i),lv=ybLv(i),f=ybM(i);battle({kind:'boss',boss:1,yb:ybH(i),foes:[f],intro:`夢の中の ${SP[id].n}が、目をひらいた！`,end(q,b){if(q!='win'){dlg('夢から さめてしまった…','負けても、なくなる物はないよ。何度でも、また夢に入れる。',[['もどる',ybS,'co'],['もう一度',()=>ybGo(i)]],pic(id));return}const o=ybI(),n1=!o.w[i],d1=!o.g[i],ok=YBC[i][1](b),c1=ok&&!o.c[i],w_=reward([mk(id,lv)],d1?2:1),x=[];o.w[i]=(o.w[i]||0)+1;o.g[i]=1;cn('ybw');if(n1)x.push(give.md(15));if(d1){x.push(give.md(3));sv.kk+=6;x.push('カギのかけら 6個')}if(c1){o.c[i]=1;cn('ybc');x.push(`★ 条件達成！「${YBC[i][0]}」`,...YBC[i][3]())}else if(!o.c[i])x.push(`☆ 条件「${YBC[i][0]}」は、またこんど（${b.rd}ターンで勝った）`);save();dlg('夢の勝負に かった！',[...x,...w_.l].filter(Boolean).join('\n'),[['もどる',()=>showEggs(w_.eg,ybS),'co']],pic(id))}})}
 QS.push(['夢の入り口','夢のボスめぐりで3体に勝つ','ybw',3,20000,'exp5'],['夢わたり','夢のボスの条件を12個達成','ybc',12,200000,'lvup5']);
+/* ===== そろえる棚（19.7） ===== もとにした物（mo）でまとめた60のテーマ。3・6・12体でごほうび。sv.shf={テーマの記号:受けとった段}。記号は変えない・消さない */
+const SHF=`wag|もちと甘いお茶|🍡|mochi,teacup,teapot
+kas|ケーキ屋さんの窓|🍰|cake,choco,donut,pudding,jam
+ice|溶けるまえに|🍦|icecream,jelly
+pan|朝のパン屋|🍞|bread,bun,butter
+yat|屋台のにおい|🍜|ramen,curry,soup,burger,pizza
+wab|海苔とごはん|🍙|onigiri,sushi
+yao|八百屋の店先|🥕|carrot,chili,pumpkin,melon,banana,mushroom
+dai|台所の道具箱|🍳|pan,kettle,spoon,spatula,spice,cheese
+kad|うなる家電|🔌|fridge,microwave,washer,vacuum,tv
+osj|おそうじ当番|🧹|broom,bucket,rag,mold
+fur|おふろの時間|🛁|bath,bubble,toilet
+nem|ねむりの部屋|🛏|bed,moon
+yog|夜の楽器店|🎻|violin,piano,harp,flute
+gak|にぎやか楽団|🥁|drum,trumpet,guitar,shamisen
+kan|鐘と鈴の音|🔔|bell
+mij|みじたく鏡台|🪞|mirror,scissors,hat
+bou|風とマフラー|🧣|scarf
+kut|くつ箱の中|👟|shoe,slipper
+amy|雨の日の玄関|☂|umbrella,drop
+sor|雲ひとつある空|☁|cloud,rainbow
+yuk|初雪の朝|❄|snow
+tai|日なたの庭|☀|sun
+hoh|星をひろう夜|⭐|star,comet,galaxy
+uty|宇宙ステーション|🛰|satellite,spacehelm,ufo,planet
+kur|まっくろの向こう|🌌|blackhole,infinity
+aka|灯りをともす人|🏮|lantern,candle,pillar
+hik|びりびり研究所|💡|bulb,bolt,chip,core
+hon|燃えるもの|🔥|flame,volcano,lava
+nam|波うちぎわ|🌊|wave,shell,pearl
+uog|魚つり大会|🎣|fishy,fishing,rod
+tak|すみ流しの海|🐙|octo,ink
+fun|港の船だまり|⛵|ship,submarine
+mor|森の足あと|🌳|leaf,tree,grass
+han|花ざかり|🌸|flower,lotus
+mus|むしめがねの下|🔍|lens,web,bee
+hsa|サボテンと砂ぼこり|🌵|cactus,tornado
+hon2|ほねの標本室|🦴|bone,skull,tooth
+isi|石ころと宝石|💎|rock,gem,crystal,pebble
+kou|工事のおとしもの|🚧|excavator,drill,hammer,bricks
+hag|歯車の心臓|⚙|gear,engine,reactor,wrench
+tok|止まらない時計|⏰|clock
+kos|こわれたおもちゃ箱|🧸|doll,yoyo,spintop,minicar,capsule
+kaz|空とぶ紙と風|🪁|kite,plane,balloon,heli
+eki|始発のホーム|🚃|train,bus,whistle
+mic|道路のにぎわい|🚗|car,bike,firetruck,ambulance
+kab|きしの休けい所|🛡|shield,helm,armor
+ken|さびない剣|⚔|sword,katana,axe,scythe
+yum|的のまんなか|🏹|bow,shuriken,trident
+mah|まほうの杖立て|🪄|wand,staff,orb
+kam|仮面の舞台|🎭|mask,joker
+kin|王さまの忘れもの|👑|crown
+okn|小銭とハンコ|🪙|coin,badge,briefcase
+dos|図書室のかたすみ|📚|book,scroll,pencil,crayon
+tgm|届くまでの手紙|✉|letter,mailbag,parcel
+den|つながる機械|📱|phone,camera,gamepad,megaphone
+bas|放課後のグラウンド|⚾|baseball,soccerball,basket,volley,racket,ball
+hok|ほけん室|💊|syringe,bandage,germ,bottle,flask
+kdo|開かない扉|🚪|door,key,gate,wall
+tsu|つのを持つもの|🦌|horn,antler
+han2|はねとうちわ|🪶|feather,fan,wing`.split('\n').map((l,i)=>{const[k,n,e,m]=l.split('|');return{k,n,e,m:m.split(','),i}}),SHN=[3,6,12],shfC={},
+shfL=t=>shfC[t.k]||(shfC[t.k]=ALL.filter(i=>t.m.includes(SP[i].mo)).sort((a,b)=>SP[a].r-SP[b].r||SP[a].no-SP[b].no)),shfN=t=>{let n=0;for(const i of shfL(t))if(sv.got[i])n++;return n},
+shfG=t=>(sv.shf||{})[t.k]||0,shfO=t=>{const n=shfN(t);let o=0;for(const x of SHN)if(n>=x)o++;return Math.max(0,o-shfG(t))},shfA=()=>SHF.reduce((a,t)=>a+shfO(t),0),
+/* ごほうび：3体＝お金と実、6体＝卵、12体＝テーマごとにちがう物 */
+SHR=[['限定ガチャチケット 1枚',()=>give.tl(1)],['金の卵',()=>give.egg('g')],['銀のカギ',()=>kyNew(2,0,['そろえる棚','ごほうび'])],['しんかのほし 3個',()=>give.star(3)],['けいけんの図書館 3個',()=>giveIt('exp3',3)],['ゴチャメダル 12枚',()=>give.md(12)]],
+shfR=(t,g)=>g==0?['3,000G と ゴチャメダル 2枚',()=>{sv.gold+=3000;return'3,000G　'+give.md(2)}]:g==1?['銀の卵',()=>give.egg('s')]:SHR[t.i%SHR.length],
+/* 12体まで そろった棚の数のごほうび */
+SHB=[[5,'虹の卵',()=>give.egg('r')],[15,'金のカギ',()=>kyNew(3,0,['そろえる棚','15の棚'])],[30,'限定ガチャチケット 5枚',()=>give.tl(5)],[45,'創世の卵',()=>give.egg('c')],[60,'黒曜のカギ と 1,000,000G',()=>{sv.gold+=1e6;return'1,000,000G　'+kyNew(5,0,['そろえる棚','ぜんぶの棚'])}]],shfF=()=>SHF.filter(t=>shfN(t)>=12).length;
+let shfT='a',shfB=0;
+function shfTk(L){const o=[];sv.shf=sv.shf||{};for(const t of L)while(shfO(t)>0){const g=shfG(t),r=shfR(t,g);sv.shf[t.k]=g+1;o.push([t,g,r[1]()])}return o}
+function shfMsg(o,bk_){save();sfx('win');const c={};for(const x of o)for(const q of String(x[2]).split('　'))c[q]=(c[q]||0)+1;const L=Object.entries(c).map(([k,n])=>n>1?`${k} ×${n}`:k),T=L.slice(0,9);if(L.length>9)T.push(`ほか ${L.length-9}種類`);dlg('棚のごほうび！',T.join('\n'),[['やった！',bk_,'co']])}
+function shfS(){const w=sheet('そろえる棚',mainMenu);tabs(w,'dex','shf');const f=shfF(),A=shfA(),B_=SHB.find((b,i)=>(sv.shb||0)<=i),top=h('div','box');w.append(hp('テーマに合う仲間を集めると、棚がうまっていく。テーマは60。\n1つの棚につき、3体・6体・12体でごほうび。前に仲間にした子も、別れた子も、ちゃんと数えるよ。\n棚をおすと、合う子と、まだ会っていない子のヒントが見られる。'));
+ const ba=h('div','bar'),bi=h('i');bi.style.width=f/60*100+'%';ba.append(bi);top.append(h('b','',`12体そろった棚　${f}/60`),ba);if(B_){const ok=f>=B_[0],e=B1(ok?`${B_[0]}の棚のごほうび`:`つぎは ${B_[0]}の棚`,B_[1],()=>{if(shfF()<B_[0])return;sv.shb=(sv.shb||0)+1;const m=B_[2]();save();sfx('win');dlg(`${B_[0]}の棚が そろった！`,m,[['やった！',shfS,'co']])},ok?'co':'',!ok);e.id='shb';e.style.cssText='width:100%;margin-top:9px';top.append(e)}else top.append(h('p','','ぜんぶの棚が、うまった！'));w.append(top);
+ if(A){const e=B1('🎁 まとめて受けとる',`${A}件`,()=>shfMsg(shfTk(SHF),shfS),'co');e.id='shall';e.style.cssText='width:100%;margin:8px 0';w.append(e)}
+ const r=h('div','row kyt');for(const[k,n]of[['a','ぜんぶ'],['n','あと少し'],['d','そろった']]){const e=B1(n,'',()=>{shfT=k;shfS()},shfT==k?'co':'');e.id='sht-'+k;r.append(e)}r.style.marginBottom='10px';w.append(r);
+ let L=SHF.map(t=>({t,n:shfN(t)}));if(shfT=='d')L=L.filter(x=>x.n>=12);if(shfT=='n')L=L.filter(x=>x.n<12).sort((a,b)=>{const q=x=>SHN.find(v=>v>x.n)-x.n;return q(a)-q(b)||b.n-a.n}).slice(0,15);if(!L.length)w.append(h('p','',shfT=='d'?'12体そろった棚は、まだない。':'ぜんぶ、そろっている！'));
+ for(const{t,n}of L){const b=h('button','box shr'),d=h('div'),ba=h('div','bar'),bi=h('i'),nx=SHN.find(v=>v>n);bi.style.width=Math.min(1,n/12)*100+'%';ba.append(bi);d.append(h('b','',t.n),ba,h('small','',nx?`${n}体　あと${nx-n}体で「${shfR(t,SHN.indexOf(nx))[0]}」`:`${n}体　✓ そろった`));b.append(h('i','',t.e),d);if(shfO(t))b.append(h('span','pshd','🎁 '+shfO(t)));b.id='sh-'+t.k;b.onclick=()=>{sfx('tap');shfD(t)};w.append(b)}}
+function shfD(t){const w=sheet(`${t.e} ${t.n}`,shfS),n=shfN(t),G=shfG(t),A=shfL(t).filter(i=>sv.got[i]),Q=shfL(t).filter(i=>!sv.got[i]&&!SP[i].xp);SHN.forEach((x,g)=>{const b=h('div','box qx'),d=h('div'),ok=n>=x&&G==g;d.append(h('b','',`${x}体`),h('p','',shfR(t,g)[0]));const e=B1(G>g?'✓':ok||n>=x?'受けとる':`あと${x-n}体`,'',()=>shfMsg(shfTk([t]),()=>shfD(t)),n>=x&&G<=g?'co':'',!(n>=x&&G<=g));e.id='shg'+g;b.append(d,e);w.append(b)});
+ const gr=(L,k)=>{const g=h('div','gr');g.style.gridTemplateColumns='repeat(3,minmax(0,1fr))';for(const i of L){const s=SP[i],kn=k||sv.seen[i],c=h('button','cd shc');c.append(k?lazy(i,0):shade(i),h('b','',kn?s.n:'？？？'),h('small','',k?lab(s.r):`${lab(s.r)}　${HOWN[HOWS(s)[0]]||''}`));c.onclick=()=>{sfx('tap');dexD(i)};g.append(c)}return g};
+ w.append(h('h3','',`そろえた子　${n}体`));if(A.length)w.append(gr(A.slice(0,12),1));else w.append(h('p','','まだいない。下の子から さがしてみよう。'));if(Q.length&&n<12){/* いまのランクで会いやすい子から */const R1=W[Math.min(sv.ch,W.length-1)].r[1],E_=Q.filter(i=>SP[i].r<=R1&&HOWS(SP[i]).includes('scout')),L=(E_.length>5?E_:E_.concat(Q.filter(i=>!E_.includes(i)))).slice(0,6);w.append(h('h3','','つぎに会えそうな子'),gr(L,0))}}
+QS.push(['棚の主','12体そろった棚を10こ作る','shfF',10,30000,'exp5'],['60の棚','12体そろった棚を40こ作る','shfF',40,200000,'lvup5']);
 function kyS(){kyInit();if(kyT=='m')return kyMk();if(kyT=='g')return kyFu();if(kyT=='d')return kyDx();const w=sheet('カギ',kyBa);kyTab(w);w.append(kyHd(),hp('カギを使うと、特別なダンジョンに行ける。カギは何度でも使えて、なくならない。使ったあとは、少しのあいだ休む（木1分・銅2分・銀3分・金5分・虹8分・黒曜12分・星15分）。ほかのカギは、すぐ使えるよ。\n待てない時は、カギをえらんで、お金で「半分にする」「すぐ使う」もできる。のこり時間が短いほど安い。同じ日に何度も使うと高くなって（4倍まで）、0時にもどる。\n奥のぬしのランクは、木が卵〜E、銅がD〜B、銀がA〜SS、金がSSS〜ZZ、虹がX〜Ω。物語をクリアすると、黒曜は嵐〜星砕、星は嵐〜極光になる。\n中に出るのは、決まった何種類かだけ。いちばん奥には、レアスキル持ちや色ちがいなど、その1体しかいない特別な子がいる。スカウトするか、勝ったあとの抽選で仲間になる。抽選は、はずれるたびに当たりやすくなるよ。\n相手のLvは、カギのレアリティのはんいの中で、きみのチームに合わせて決まる。\nカギは、すれ違いに勝つと必ずもらえる。限定マスター、寄り道のぬし、物語のボス、勝ち抜き、カギのダンジョンの奥でも手に入る。'));
  const L=kyL().slice(),so=h('div','row kyt');for(const[q,n]of[['new','新しい'],['r','レア順'],['sp','★がいる']])so.append(B1(n,'',()=>{kyS_=q;kyS()},kyS_==q?'su':''));so.style.marginBottom='8px';w.append(so);if(kyS_=='r')L.sort((a,b)=>b.r-a.r||b.i-a.i);const M_=kyS_=='sp'?L.filter(k=>!k.g):L;w.append(h('p','',`${L.length}/${KYX}本`));for(const k of M_)w.append(kyCard(k));if(!M_.length)w.append(h('p','',L.length?'特別な子は、みんな仲間にした！ カギの「中身を入れかえる」で、また会えるよ。':'まだ1本もない。すれ違いで勝つか、「作る」で作ってみよう。'));
  const J=L.filter(k=>!k.lk&&k.g&&!k.M);if(J.length>2){const n=J.reduce((a,k)=>a+kyVal(k),0),b=B1('使いおわったカギを、まとめてくだく',`特別な子を仲間にした ${J.length}本 → かけら ${n}個（♥は残る）`,()=>ask(`${J.length}本をくだく？`,[],()=>{sv.ky=sv.ky.filter(k=>!J.includes(k));sv.kk+=n;save();sfx('boom');toast(`かけら ${n}個になった`);kyS()},{ok:'くだく',p:`♥と限定のカギは残る。かけら ${n}個がもらえる。`}));b.style.cssText='width:100%;margin-top:10px';w.append(b)}
