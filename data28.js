@@ -26,3 +26,25 @@ to_hoshi|よふかし卵のマタタマ|cosmo|闇|夜になると、からの星
 `.trim().split('\n').forEach((l,i)=>{const[id,n,f,e,d,co]=l.split('|');SP[id]={id,n,f,e,z:1,r:-1,t:ELT[e],t2:'buff',d:d+'。',ro:'助',st:1,no:9254+i,w:[0],b:'b',bz:'eg',eg:i,mo:'egg',co:co.split(',').map(c=>'#'+c),k:0,ds:'khbkhs'[i],pt:'草むらの、あたたかい所'}});
 /* 卵ランクの子は、Lv10でからをやぶって、Fランクの子になる */
 for(const x of 'to_nemu:poteneko to_pika:piyoball to_shizu:purupurin to_koke:happan to_neji:katakart to_hoshi:fuwaoba'.split(' ')){const[a,b]=x.split(':');SP[a].evo=[b,10,0];if(!SP[b].from)SP[b].from=[a,10]}
+
+/* 18.9 卵ランクの追加（18体）：番号 9260〜9277。id|名前|系統|属性|色|見た目のクラス|出る世界|進化先|能力の説明 */
+`
+to_ryu|うろこ卵のガブタマ|dragon|火|f0b070,b03a2a|k|0|chibidoran|からの上から、もう うろこが生えている。近づいた物は、とりあえずかむ
+to_sha|車輪つき卵のコロガタマ|ride|風|7ac0d8,e86a3a|k|1|g53_0|産まれた時から車輪がある。坂道では、だれよりも先に着く
+to_yusha|かぶと卵のイザタマ|hero|光|f0e8d8,4a6ac8|k|1|minarai|大きすぎるかぶとで、前が半分しか見えない。それでも、いつも先頭に立つ
+to_tabi|ふろしき卵のトコタマ|human|風|f4dcc0,4a8a6a|h|0|tabibito|荷物をまとめて、かえる前から旅に出た。行き先は、まだ決めていない
+to_obake|すける卵のユラタマ|ghost|霊|d8e4ff,7ae0d8|s|0|g513_0|からが、うすくすけている。中をのぞくと、のぞいている自分が見える
+to_himo|ひもかけ卵のフワタマ|mono|光|f8f0e0,3a9ad0|w|0|g208_0|とんでいかないように、だれかがひもをかけた。おもりにしては、軽すぎる
+to_fuda|しめ縄卵のシズタマ|aya|闇|4a3a5a,c03a5a|u|0|kagikakushi|おふだは七枚。六枚めまでは、もう読めない字になっている
+to_mayu|まゆごもりのモゾタマ|bug|毒|e8e4c8,8ab04a|u|1|g112_0|卵のくせに、まゆも作った。二回ぶん、ゆっくり出てくるつもり
+to_hane|羽毛卵のソヨタマ|angel|風|fff8e8,b8d0f4|b|0|g816_0|ぬけた羽が、いつも三まいだけ落ちている。ひろうと、いい風がふく
+to_tsuno|つの卵のニヤタマ|demon|闇|8a3a6a,e85a4a|w|1|g823_0|からの中で、わらい声の練習をしている。まだ「に」しか言えない
+to_hoko|ほこら卵のムゴンダマ|god|土|d8d0b8,58b0a0|b|1|g836_0|だれが建てたのか、小さなほこらに入っている。おそなえは、いつのまにかなくなる
+to_toro|半熟卵のトロタマ|food|火|fff4e0,ffa82a|h|0|g563_0|あと一分ゆでれば固まったのに、と本人がいちばん気にしている
+to_ama|雨やどり卵のシトタマ|tool|水|c8d8e0,d85a7a|h|0|g25_0|かさをさした卵。晴れの日も閉じないのは、閉じかたを知らないから
+to_kado|四角い卵のカドタマ|block|無|a8b8c8,d89a3a|k|1|g201_0|転がらない、ただ一つの卵。積みやすいので、よくまちがえて積まれる
+to_hibi|黒ひびのゴゴタマ|disas|雷|3a3a44,ffb02a|c|1|g844_0|ひびの中から、遠い雷の音がする。かえる日は、だれにも言わないらしい
+to_shimo|霜かむりのヒエタマ|bird|氷|a8c8e8,5a9ae0|c|0|g84_0|あたためると、すねて霜をふやす。ほうっておくと、自分からよってくる
+to_sumi|炭火卵のジリタマ|nature|火|3a3030,ff6a2a|c|0|g123_0|外は炭、中は火。だまっているのに、まわりの草だけがこげていく
+to_toge|とげ卵のブクタマ|beast|毒|9a80b8,e0c84a|w|1|g75_0|さわられたくない日は、とげが一本ふえる。きのうは、三本ふえた
+`.trim().split('\n').forEach((l,i)=>{const[id,n,f,e,co,ds,w,to,d]=l.split('|');SP[id]={id,n,f,e,z:1,r:-1,t:ELT[e],t2:['ram','buff','roar'][i%3],d:d+'。',ro:'攻守乗妨癒助'[i%6],st:1,no:9260+i,w:[+w],b:'b',bz:'eg',eg:6+i,mo:'egg',co:co.split(',').map(c=>'#'+c),k:0,ds,pt:'草むらの、あたたかい所'};SP[id].evo=[to,10,0];if(!SP[to].from)SP[to].from=[id,10]});
