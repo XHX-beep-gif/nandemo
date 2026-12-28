@@ -614,7 +614,7 @@ b7(b,l,r,s,k,h,c){const m=c[0],a=c[1],d=mixc(m,DK,.45),w=mixc(m,'#ffffff',.5);bo
 c0(b,l,r,s,k,h,c){const m=c[0],a=c[1],d=mixc(m,DK,.4),v=h%3;ball(b,0,.62,0,.56,m,1.05,v?.92:1.05,.95,16);ball(b,0,.5,.2,.42,mixc(m,'#ffffff',.6),.95,.85,.9,13);for(const e of[-1,1]){ball(b,e*.27,.09,.12,.17,d,1,.6,1.4,9);bone(b,[[e*.5,.7,.05],[e*.76,.74+v*.12,.14],[e*.8,1.0+v*.1,.2]],[.09,.08,.06],m,7);ball(b,e*.8,1.05+v*.1,.2,.1,a);b.o=0;b.sph(e*.33,.52,.46,.07,'#ff9a9a',1,.6,.4);b.o=1}b.o=0;for(const e of[-1,1])b.sph(e*.2,.76,.5,.085,'#1d1630',1,1.35,.5).sph(e*.2+.025,.8,.54,.03,'#ffffff');b.box(0,.6,.55,.1,.03,.03,'#1d1630');b.o=1;if(v==1)bone(b,[[0,.4,-.46],[0,.5,-.8],[.12,.78,-.92]],[.12,.09,.02],a,7);if(v==2)for(const e of[-1,1])pl(b,mir([[0,0],[.5,.3],[.42,-.08],[.2,-.16]],e),a,{x:e*.3,y:.8,z:-.36,ry:e*.4,d:.05});mot(b,s,0,1.2,0,1.05,0);return[2.1,0,.2]},
 });
 const NBG={b0:'ride machine tool block',b1:'ghost aya tool mono god food',b2:'bug',b3:'angel human nature mono',b4:'hero demon ride',b5:'bird god',b6:'cosmo aya angel human ghost',b7:'dragon demon disas aqua'},
-nb3=s=>{if(!s.g||s.li<1628)return 0;const L=Object.keys(NBG).filter(q=>NBG[q].split(' ').includes(s.f)),u=(Math.imul(hsh('b15'+s.li)+7,2654435761)>>>0)>>>7;return L.length&&u%100<38?L[(u>>>8)%L.length]:0};
+nb3=s=>{if(!s.g||s.li<1628)return 0;/* 2397番から先は、似合う組み合わせだけ */if(s.li>2396&&!'b0machine b0block b1ghost b1god b4demon b6cosmo b7disas'.split(' ').some(q=>q.slice(2)==s.f))return 0;const L=Object.keys(NBG).filter(q=>NBG[q].split(' ').includes(s.f)),u=(Math.imul(hsh('b15'+s.li)+7,2654435761)>>>0)>>>7;return L.length&&u%100<38?L[(u>>>8)%L.length]:0};
 /* ===== 15.0 で増えた体（1875番から先） ===== */
 Object.assign(N9,{
 /* 三本足の、大きなレンズの観測者 */
